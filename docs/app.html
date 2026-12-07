@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubThai</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a0509">
+<style>
+:root{--v:2;--bg:#0b0407;--card:#170a10;--line:#3a1220;--line2:#5a1b30;--red:#ff2d55;--red2:#b0123a;--pink:#ffb3c4;--fg:#f6eef0;--mut:#b49aa3;--gold:#ffcc33}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif}
+body{display:flex;height:100dvh;overflow:hidden;background:radial-gradient(900px 600px at 85% -10%,#4a0b1f 0,transparent 60%),radial-gradient(700px 500px at -10% 40%,#2a0713 0,transparent 55%),var(--bg)}
+button,input,select,textarea{font:inherit}
+button{padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:#220d16;color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--red)}
+button.go{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;color:#fff;font-weight:700}
+
+/* ---- เมนูข้าง ---- */
+#side{width:236px;flex:none;padding:22px 18px;border-right:1px solid var(--line);background:linear-gradient(180deg,#14070c,#0d0508);display:flex;flex-direction:column;gap:22px;overflow:auto}
+.logo,.brand{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;letter-spacing:.5px;text-decoration:none;color:#fff;line-height:1}
+.logo{font-size:2rem;text-shadow:0 0 18px #ff2d5588}.logo b,.brand b{color:var(--red);font-weight:700;text-shadow:0 0 18px #ff2d55aa}
+#side nav{display:flex;flex-direction:column;gap:12px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,#1b0b12,#14080d);color:var(--fg);font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;text-align:left}
+.nv i{font-style:normal;color:var(--red);width:1.2em;text-align:center}
+.nv:hover{border-color:var(--red)}.nv.on{background:linear-gradient(135deg,#8a1230,#5a0c20);border-color:var(--red);box-shadow:0 8px 26px -12px var(--red)}.nv.on i{color:#fff}
+
+/* ---- พื้นที่หลัก ---- */
+main{flex:1;min-width:0;height:100%;overflow:auto;position:relative}
+.view{min-height:100%;padding:22px}
+#v-player{padding:0;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+
+/* ---- หน้าหลัก ---- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line2);border-radius:28px;overflow:hidden;min-height:min(760px,calc(100dvh - 44px));background:linear-gradient(180deg,#1a0a11,#10060a);box-shadow:0 0 0 1px #ff2d5510,0 30px 80px -40px var(--red)}
+.art{position:relative;min-height:260px;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 30%;-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent)}
+.panel{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.brand{font-size:clamp(2.4rem,5vw,3.6rem);text-align:center;margin:0}.brand span{color:#fff}
+.tagline{margin:-6px 0 0;text-align:center;color:var(--pink);letter-spacing:.14em;font-size:1rem}
+.form{border:1px solid var(--line2);border-radius:22px;padding:18px;background:#14080d99}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tb{padding:13px 8px;border-radius:12px;border:1px solid var(--line2);background:#120609;color:var(--fg);font-weight:600}
+.tb.on{background:linear-gradient(135deg,#8a1230,#5a0c20);border-color:var(--red)}
+.fld{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line2);background:#1a0a10;color:var(--fg);font-size:1rem}
+.fld:focus{outline:2px solid #ff2d5566;border-color:var(--red)}.fld::placeholder{color:#8d6f79}
+.hint{margin:10px 2px 0;color:var(--mut);font-size:.88rem}.hint b{color:var(--pink)}
+.cta{display:flex;gap:12px;align-items:stretch;margin-top:18px}
+.big{flex:1;padding:18px 14px;font-size:1.25rem;border-radius:16px;box-shadow:0 10px 34px -10px var(--red);border:1px solid #ff7a95}
+.keyb{display:flex;align-items:center;gap:8px;padding:0 18px;border-radius:16px;white-space:nowrap}
+.keyb b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1b00;font-size:.85rem}
+#hstatus{min-height:1.2em;margin:12px 2px 0;color:var(--gold);font-size:.9rem}
+.hidden{display:none!important}
+#mascot{position:fixed;right:12px;bottom:14px;width:var(--mw,110px);z-index:40;user-select:none;filter:drop-shadow(0 6px 14px #000b)}
+#mascot img{width:100%;display:block;pointer-events:none}
+#bubble{position:absolute;right:0;bottom:calc(100% + 6px);width:max-content;max-width:min(240px,70vw);text-align:left;line-height:1.35;background:rgba(22,8,13,.95);border:2px solid #ffb3c4;color:#fff;border-radius:16px;padding:8px 12px;font-size:.85rem;box-shadow:0 0 14px #ff2d5566,0 3px 10px #000a;pointer-events:none}
+body[data-view=player] #mascot{bottom:10px;width:calc(var(--mw,110px)*.55);opacity:.92}
+
+/* ---- เพลงที่เก็บไว้ ---- */
+#v-lib h2{margin:4px 0 4px;font-size:1.6rem}#v-lib .sub{color:var(--mut);margin:0 0 18px}
+#libList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.song{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#1b0b12,var(--card));border:1px solid var(--line2);border-radius:16px;padding:10px;cursor:pointer}
+.song:hover{border-color:var(--red)}.song img{width:96px;height:54px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.song span{flex:1;min-width:0;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.song button{padding:4px 9px;color:var(--mut)}
+.empty{color:var(--mut);padding:30px 4px}
+
+/* ---- หน้าเล่น ---- */
+#pbar{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#14080d;border-bottom:1px solid var(--line)}
+#status{color:var(--gold);font-size:.88rem;flex:1;min-width:0}
+#video{flex:var(--v) 1 0;background:#000;min-height:0}
+#video iframe,#video div{width:100%;height:100%}
+#tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;padding:6px;background:#14080d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.85rem}
+#subs{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 16px;gap:6px;overflow:hidden;background:radial-gradient(600px 200px at 50% 100%,#2a0713,transparent)}
+.prev,.next{color:var(--mut);font-size:.9rem}
+.cur{font-size:1.55rem;font-weight:700;color:var(--gold);line-height:1.35;text-shadow:0 0 14px #ff2d5555}
+.org{font-size:1rem;color:#d8c8ce}
+
+/* ---- ตั้งค่า ---- */
+dialog{background:#170a10;color:var(--fg);border:1px solid var(--line2);border-radius:18px;max-width:92vw;width:460px;box-shadow:0 30px 80px -20px #000}
+dialog::backdrop{background:#000a}
+dialog textarea{width:100%;height:96px;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid var(--line2);background:#1a0a10;color:var(--fg);font:13px ui-monospace,monospace;resize:vertical}
+dialog label{display:flex;gap:6px;align-items:center;margin:4px 0}dialog small{color:var(--mut)}
+dialog select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line2);background:#1a0a10;color:var(--fg);margin:4px 0}
+
+/* ---- มือถือ: เมนูข้างกลายเป็นแถบบน ---- */
+@media(max-width:860px){
+ body{flex-direction:column}
+ #side{width:100%;flex-direction:row;align-items:center;gap:10px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+ .logo{font-size:1.4rem}#side nav{flex-direction:row;gap:6px}
+ .nv{width:auto;padding:9px 12px;font-size:.85rem;gap:6px;white-space:nowrap;border-radius:11px}.nv:not(.on) .tx{display:none}#side nav{flex:1;justify-content:flex-end}
+ .view{padding:12px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .art{height:230px;min-height:0}.art img{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);object-position:55% 25%}
+ .panel{padding:8px 16px 20px;margin-top:-30px;position:relative}
+ .big{font-size:1.1rem}
+}
+</style></head><body>
+<aside id="side">
+ <a class="logo" href="index.html" title="หน้าแรกเว็บ"><span>Sub</span><b>Thai</b></a>
+ <nav>
+  <button class="nv on" data-v="home" title="หน้าหลัก"><i>⌂</i><span class="tx">หน้าหลัก</span></button>
+  <button class="nv" data-v="lib" title="เพลงที่เก็บไว้"><i>▤</i><span class="tx">เพลงที่เก็บไว้</span></button>
+  <button class="nv" data-v="player" id="navPlay" hidden><i>▶</i><span class="tx">กำลังเล่น</span></button>
+  <a class="nv" href="index.html#guide" title="คู่มือ"><i>📖</i><span class="tx">คู่มือ</span></a>
+  <a class="nv" href="index.html#install" title="ดาวน์โหลด"><i>↓</i><span class="tx">ดาวน์โหลด</span></a>
+  <button class="nv" id="cfg" title="ตั้งค่า AI"><i>⚙</i><span class="tx">ตั้งค่า AI</span></button>
+ </nav>
+</aside>
+<main>
+
+<section class="view" id="v-home">
+ <div class="hero">
+  <div class="art"><img src="icons/hero.jpg" alt="SubThai"></div>
+  <div class="panel">
+   <h1 class="brand"><span>Sub</span><b>Thai</b></h1>
+   <p class="tagline">ฟัง ✦ แปล ✦ ดูซับไทย ครบในที่เดียว</p>
+   <div class="form">
+    <div class="tabs"><button class="tb on" data-t="t-link">🔗 จากลิงก์ YouTube</button><button class="tb" data-t="t-file">📄 จากไฟล์ซับ</button></div>
+
+    <div id="t-link">
+     <input class="fld" id="url" placeholder="วางลิงก์เพลงหรือวิดีโอ YouTube ที่ต้องการแปล…" autocomplete="off" spellcheck="false">
+     <p class="hint">ใช้ได้กับเพลงที่มีเนื้อเพลงใน <b>LRCLIB</b> (ฟรี) · ถ้าไม่พบ ใช้แท็บ "จากไฟล์ซับ" แทน</p>
+     <div class="cta"><button class="go big" id="go">✦ เริ่มแปล ✦</button><button class="keyb" type="button"><b class="keyn">0</b> คีย์ AI</button></div>
+    </div>
+
+    <div id="t-file" hidden>
+     <input class="fld" id="url2" placeholder="ลิงก์ YouTube ที่จะเล่นพร้อมซับ (ไม่ใส่ก็ได้)" autocomplete="off" spellcheck="false">
+     <p class="hint">เลือกไฟล์ <b>.srt .vtt .lrc</b> แล้วแปลทั้งไฟล์ทันที</p>
+     <div class="cta"><button class="go big" id="file">✦ เลือกไฟล์ซับแล้วแปล ✦</button><button class="keyb" type="button"><b class="keyn">0</b> คีย์ AI</button></div>
+     <input type="file" id="fileIn" accept=".srt,.vtt,.lrc,text/plain" hidden>
+    </div>
+    <div id="hstatus"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-lib" hidden>
+ <h2>▤ เพลงที่เก็บไว้</h2><p class="sub">เพลงที่แปลเสร็จแล้วจะเก็บในเครื่องนี้ กดเพื่อเปิดซ้ำได้ทันที ไม่เสียโควต้า AI</p>
+ <div id="libList"></div>
+</section>
+
+<section class="view" id="v-player" hidden>
+ <div id="pbar"><button id="back">← หน้าหลัก</button><span id="status">พร้อมใช้งาน</span></div>
+ <div id="video"><div id="player"></div></div>
+ <div id="tools">
+  <button id="split">สัดส่วน: 2/3</button>
+  <button id="orgBtn">ต้นฉบับ: เปิด</button>
+  <button id="m">−0.5s</button><span id="off">0.0s</span><button id="p">+0.5s</button>
+  <button id="file2" title="เลือกไฟล์ซับ .srt .vtt .lrc มาแปลแล้วเล่นพร้อมวิดีโอ">📄 ไฟล์ซับ</button>
+  <button id="dl" title="ดาวน์โหลดซับที่แปลแล้วเป็น SRT">⬇ SRT</button>
+ </div>
+ <div id="subs"><div class="prev"></div><div class="cur">วางลิงก์เพลงแล้วกด "เริ่มแปล"</div><div class="org"></div><div class="next"></div></div>
+</section>
+
+</main>
+<div id="mascot" aria-live="polite"><div id="bubble" class="hidden"></div></div>
+
+<dialog id="dlg"><b>ตั้งค่า AI (ฟรีทั้งหมด)</b><br><small>ใส่คีย์ได้หลายตัว บรรทัดละ 1 คีย์ ไม่ต้องเรียงลำดับ แอปใช้ตัวฟรีก่อน ตัวเสียเงินท้ายสุด และสลับเองเมื่อโควต้าหมด รู้ค่ายจากหน้าคีย์ (gsk_ = Groq, AIza = Gemini, sk-or- = OpenRouter) ส่วน Typhoon ใช้ typhoon:คีย์ · DeepSeek ใช้ deepseek:คีย์ · เว็บอาจเรียก Typhoon/DeepSeek ไม่ได้เพราะเบราว์เซอร์บล็อก (CORS) แอปจะข้ามไปตัวถัดไปเอง คีย์เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</small>
+ <textarea id="keys" spellcheck="false" autocomplete="off" placeholder="AIza...&#10;gsk_...&#10;typhoon:...&#10;deepseek:..."></textarea>
+ <label><input type="checkbox" id="vMascot"> แสดงน้องมาสคอต</label>
+ <label style="gap:10px">ขนาดน้อง <select id="vMsize" style="width:auto;margin:0"><option value="84">เล็ก</option><option value="110">กลาง</option><option value="140">ใหญ่</option></select></label>
+ <b style="font-size:.85rem">สูตร (ใครแปล)</b>
+ <select id="recipe" style="width:100%;padding:7px;border-radius:8px;border:0;background:#262a33;color:var(--fg);margin:4px 0"></select>
+ <small id="recipehint" style="display:block;margin-bottom:6px"></small>
+ <label><input type="checkbox" id="fb"> สลับคีย์อัตโนมัติเมื่อโควต้าหมด/ใช้ไม่ได้</label>
+ <small>คำศัพท์/ชื่อเฉพาะ (บรรทัดละ 1 คำ: ต้นฉบับ=คำแปล)</small>
+ <textarea id="gloss" spellcheck="false" placeholder="Sakura=ซากุระ"></textarea>
+ <small id="keyinfo"></small><br><br>
+ <button class="go" id="save">บันทึก</button> <button id="close">ปิด</button></dialog>
+
+<script src="subthai-core.js"></script>
+<script src="mascot-engine.js"></script>
+<script>
+const C = SubThaiCore, $ = id => document.getElementById(id), LS = localStorage;
+const status = t => { $('status').textContent = t; $('hstatus').textContent = t; };
+const jget = (k, d) => { try { return JSON.parse(LS.getItem(k)) ?? d; } catch (e) { return d; } };
+let lines = [], offset = 0, player, playerReady = false, showOrg = true, splits = [2, 1, 3], si = 0, run = 0, ctl = null, isLrc = false;
+
+// ===== น้องมาสคอต (LivingMascot จาก MangaThai: สติกเกอร์ 8 ท่า + ขยับ + กล่องคำพูด) =====
+let pet = null, petSync = 0, bubbleTimer = 0, working = 0, holdUntil = 0;
+const mascotDefault = () => (window.innerWidth < 800 ? 84 : 110);
+const PET_TALK = [
+  'วางลิงก์เพลงมาได้เลยนะ~', 'น้องแปลเนื้อเพลงให้เองนะ ✦', 'ไม่เจอเนื้อเพลง? ใช้ไฟล์ซับแทนได้นะ',
+  'ใส่คีย์สำรองไว้หลายอัน โควต้าจะได้ไม่หมดกลางทาง', 'กด ⬇ SRT เก็บซับไว้ดูทีหลังได้นะ', 'ซับเร็วไปหรือช้าไป? ปรับ ±0.5s ได้นะ'
+];
+function initMascot() {
+  const root = $('mascot');
+  if (pet) { pet.destroy(); pet = null; }
+  if (LS.getItem('subthai_mascot') === '0' || typeof LivingMascot === 'undefined') { root.classList.add('hidden'); return; }
+  root.classList.remove('hidden');
+  root.style.setProperty('--mw', (LS.getItem('subthai_msize') || mascotDefault()) + 'px');
+  pet = new LivingMascot(root, { assetBase: './mascot/' });
+  mSync();
+}
+function mSync() {
+  if (!pet || Date.now() < holdUntil) return;
+  pet.setState(working > 0 ? 'thinking' : (!$('v-player').hidden ? 'reading' : 'idle'));
+}
+function mReact(state, ms) { if (!pet) return; ms = ms || 2000; holdUntil = Date.now() + ms; pet.setState(state); clearTimeout(petSync); petSync = setTimeout(() => { holdUntil = 0; mSync(); }, ms + 30); }
+function say(text, ms) {
+  if (!pet) return;
+  const b = $('bubble'); b.textContent = text; b.classList.remove('hidden');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => b.classList.add('hidden'), ms || 3200);
+}
+(function petClicks() {
+  let down = null; const root = $('mascot');
+  root.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  root.addEventListener('click', e => {
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
+    say(PET_TALK[Math.floor(Math.random() * PET_TALK.length)]);
+    mReact('happy', 1900);
+  });
+})();
+
+// ===== มุมมอง (หน้าหลัก / เพลงที่เก็บไว้ / กำลังเล่น) =====
+function showView(v) {
+  ['home', 'lib', 'player'].forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.body.dataset.view = v; mSync();
+  document.querySelectorAll('.nv[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'lib') renderLib();
+  if (v === 'player') $('navPlay').hidden = false;
+}
+document.querySelectorAll('.nv[data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
+$('back').onclick = () => showView('home');
+document.querySelectorAll('.tb').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x === b));
+  ['t-link', 't-file'].forEach(id => { $(id).hidden = id !== b.dataset.t; });
+});
+document.querySelectorAll('.keyb').forEach(b => b.onclick = () => $('cfg').click());
+const renderKeyCount = () => document.querySelectorAll('.keyn').forEach(e => { e.textContent = ai.keys.length; });
+$('url').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
+
+// เพลงที่แปลเสร็จแล้ว เก็บชื่อไว้ในเครื่อง (ซับเก็บที่ sub2:<id>)
+const hist = () => jget('subthai_hist', []).filter(h => LS.getItem('sub2:' + h.id));
+function addHist(id, url, title) {
+  const h = jget('subthai_hist', []).filter(x => x.id !== id);
+  h.unshift({ id, url, title: title || id, t: Date.now() });
+  try { LS.setItem('subthai_hist', JSON.stringify(h.slice(0, 40))); } catch (e) {}
+}
+function renderLib() {
+  const box = $('libList'); box.textContent = '';
+  const list = hist();
+  if (!list.length) { const d = document.createElement('div'); d.className = 'empty'; d.textContent = 'ยังไม่มีเพลงที่เก็บไว้ แปลเพลงจากหน้าหลักแล้วจะมาอยู่ที่นี่'; box.append(d); return; }
+  list.forEach(h => {
+    const d = document.createElement('div'); d.className = 'song';
+    const im = document.createElement('img'); im.src = 'https://img.youtube.com/vi/' + h.id + '/mqdefault.jpg'; im.alt = ''; im.onerror = () => { im.style.visibility = 'hidden'; };
+    const t = document.createElement('span'); t.textContent = h.title;
+    const x = document.createElement('button'); x.textContent = '✕'; x.title = 'ลบออกจากรายการ';
+    x.onclick = ev => { ev.stopPropagation(); LS.removeItem('sub2:' + h.id); LS.setItem('subthai_hist', JSON.stringify(jget('subthai_hist', []).filter(y => y.id !== h.id))); renderLib(); };
+    d.onclick = () => { $('url').value = h.url || ('https://www.youtube.com/watch?v=' + h.id); $('go').click(); };
+    d.append(im, t, x); box.append(d);
+  });
+}
+
+// ===== keys / AI =====
+function loadKeys() {
+  let k = jget('subthai_keys', null);
+  if (!k) k = ['gem', 'groq', 'or'].map(x => LS.getItem('key_' + x) || '').filter(Boolean); // ย้ายจากเวอร์ชันเก่า
+  return k;
+}
+const ai = new C.AiChain({ keys: loadKeys(), autoFallback: LS.getItem('subthai_fb') !== '0', recipe: LS.getItem('subthai_recipe') || 'auto', onStatus: status });
+// สูตร: เติมตัวเลือกจากแกนกลาง เว็บแอปใช้ส่วน "แปล" ของสูตร (เพลง/ซับไม่ต้องถอดเสียง)
+Object.keys(C.RECIPES).forEach(id => { const o = document.createElement('option'); o.value = id; o.textContent = C.RECIPES[id].label; $('recipe').append(o); });
+function recipeHint() { const r = C.RECIPES[$('recipe').value] || C.RECIPES.auto; $('recipehint').textContent = r.chat ? 'แปลด้วย ' + C.labelOf(r.chat) + ' ก่อน ตัวอื่นเป็นสำรอง' : 'แปล: Typhoon → Gemini → Groq → OpenRouter → DeepSeek'; }
+$('recipe').onchange = recipeHint;
+const tr = new C.Translator(ai, { contextSize: 0, glossary: parseGloss(LS.getItem('subthai_gloss') || '') });
+function parseGloss(t) { const g = {}; t.split('\n').forEach(l => { const i = l.indexOf('='); if (i > 0) { const a = l.slice(0, i).trim(), b = l.slice(i + 1).trim(); if (a && b) g[a] = b; } }); return g; }
+
+$('cfg').onclick = () => {
+  $('keys').value = ai.keys.join('\n'); $('fb').checked = ai.autoFallback; $('vMascot').checked = LS.getItem('subthai_mascot') !== '0'; $('vMsize').value = LS.getItem('subthai_msize') || String(mascotDefault()); $('recipe').value = ai.recipe; recipeHint(); $('gloss').value = LS.getItem('subthai_gloss') || '';
+  $('keyinfo').textContent = ''; $('dlg').showModal();
+};
+$('close').onclick = () => $('dlg').close();
+$('save').onclick = () => {
+  const list = $('keys').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const v = C.validateKeys(list, $('recipe').value);
+  if (v.unknown.length) { $('keyinfo').textContent = v.errors.filter(e => e.startsWith('มี ')).join(' '); return; }
+  LS.setItem('subthai_keys', JSON.stringify(list));
+  ['gem', 'groq', 'or'].forEach(x => LS.removeItem('key_' + x));
+  LS.setItem('subthai_fb', $('fb').checked ? '1' : '0');
+  LS.setItem('subthai_mascot', $('vMascot').checked ? '1' : '0'); LS.setItem('subthai_msize', $('vMsize').value); initMascot();
+  LS.setItem('subthai_recipe', $('recipe').value); ai.recipe = $('recipe').value;
+  const rc = C.RECIPES[ai.recipe], missChat = rc && rc.chat && !list.some(k => C.providerOf(k) === rc.chat) ? rc.chat : '';
+  LS.setItem('subthai_gloss', $('gloss').value);
+  ai.setKeys(list); ai.autoFallback = $('fb').checked; tr.glossary = parseGloss($('gloss').value);
+  renderKeyCount(); $('dlg').close(); status('บันทึกแล้ว (' + list.length + ' คีย์)' + (missChat ? ' · สูตรนี้ต้องมีคีย์ ' + C.labelOf(missChat) + ' ตอนนี้ใช้ตัวสำรองแทน' : ''));
+};
+
+renderKeyCount();
+initMascot();
+setTimeout(() => { const k = 'hello:' + new Date().toDateString(); if (!LS.getItem(k)) { LS.setItem(k, '1'); say('ยินดีต้อนรับกลับมานะ ✦'); } }, 900);
+// ครั้งแรกที่เปิด (ยังไม่มีคีย์) เปิดหน้าตั้งค่าให้เลย ใส่ครั้งเดียวแล้วเก็บในเบราว์เซอร์ถาวร
+if (!ai.keys.length) setTimeout(() => $('cfg').click(), 400);
+
+// ===== layout / tools =====
+$('split').onclick = () => { si = (si + 1) % 3; document.documentElement.style.setProperty('--v', splits[si]); $('split').textContent = 'สัดส่วน: ' + ['2/3', '1/2', '3/4'][si]; };
+$('orgBtn').onclick = () => { showOrg = !showOrg; $('orgBtn').textContent = 'ต้นฉบับ: ' + (showOrg ? 'เปิด' : 'ปิด'); };
+$('m').onclick = () => { offset -= .5; $('off').textContent = offset.toFixed(1) + 's'; };
+$('p').onclick = () => { offset += .5; $('off').textContent = offset.toFixed(1) + 's'; };
+
+// ===== YouTube player =====
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+window.onYouTubeIframeAPIReady = () => { player = new YT.Player('player', { playerVars: { playsinline: 1 }, events: { onReady: () => { playerReady = true; } } }); };
+const vidId = u => (u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ===== lyrics (LRCLIB, free, no key) =====
+let lastTitle = '';
+async function findLyrics(url, duration) {
+  let meta; lastTitle = '';
+  try { meta = await (await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url))).json(); } catch (e) { return null; }
+  lastTitle = meta.title || '';
+  const r = await C.findLyrics(fetch.bind(globalThis), { title: meta.title, author: meta.author_name, duration });
+  return r && r.cues ? r.cues : null;
+}
+
+// ===== translate cues (progress + partial results) =====
+async function translateCues(cues, my) {
+  const out = await tr.batch(cues.map(c => c.o), {
+    size: 40, signal: ctl && ctl.signal,
+    onProgress: (done, total, partial) => {
+      if (my !== run) return;
+      partial.forEach((x, i) => { if (x) cues[i].th = x; });
+      status(`กำลังแปล ${done}/${total}`);
+    },
+  });
+  if (my !== run) return false;
+  out.forEach((x, i) => { if (x) cues[i].th = x; });
+  const bad = out.filter(x => x == null).length;
+  status(bad ? `แปลเสร็จ แต่ ${bad} บรรทัดแปลไม่ได้ (แสดงต้นฉบับแทน) ตรวจคีย์ที่เมนู "ตั้งค่า AI"` : 'แปลเสร็จแล้ว');
+  if (bad) { mReact('error', 2600); say('แปลได้ไม่ครบนะ ตรวจคีย์ AI หน่อย'); } else { mReact('success', 2600); say('แปลเสร็จแล้ว! ✦'); }
+  return !bad;
+}
+
+// ===== main: YouTube link =====
+$('go').onclick = async () => {
+  const url = $('url').value.trim(), id = vidId(url);
+  if (!id) { mReact('error', 1800); say('ลิงก์ไม่ถูกต้องนะ'); return status('ลิงก์ไม่ถูกต้อง'); }
+  if (!playerReady) return status('ตัวเล่น YouTube ยังโหลดไม่เสร็จ ลองอีกครั้งในอึดใจ');
+  if (!ai.keys.length) { status('ใส่คีย์ AI ที่เมนู "ตั้งค่า AI" ก่อน'); say('ใส่คีย์ AI ก่อนนะ'); $('cfg').click(); return; }
+  if (ctl) ctl.abort(); ctl = new AbortController();
+  const my = ++run;
+  showView('player'); working++; mSync(); say('กำลังหาเนื้อเพลง…');
+  player.loadVideoById(id); lines = []; isLrc = true;
+  try {
+    const ck = 'sub2:' + id;
+    const cached = jget(ck, null);
+    if (cached) { lines = cached; addHist(id, url, (hist().find(h => h.id === id) || {}).title); mReact('happy', 2200); say('มีซับเก็บไว้ให้แล้ว เปิดเลยนะ ✦'); return status('โหลดซับที่เก็บไว้แล้ว'); }
+    status('กำลังหาเนื้อเพลง…');
+    await sleep(1200); // รอให้ตัวเล่นรู้ความยาววิดีโอ
+    const cues = await findLyrics(url, player.getDuration ? player.getDuration() : 0);
+    if (my !== run) return;
+    if (!cues || !cues.length) { mReact('error', 2800); say('ไม่เจอเนื้อเพลงเลย ลองไฟล์ซับแทนนะ'); return status('ไม่พบเนื้อเพลงที่มีเวลา ลองปุ่ม 📄 ไฟล์ซับ ด้านล่าง (หรือแท็บ "จากไฟล์ซับ" ในหน้าหลัก) แทน'); }
+    lines = cues;
+    const complete = await translateCues(cues, my);
+    if (complete) { try { LS.setItem(ck, JSON.stringify(cues)); addHist(id, url, lastTitle); } catch (e) { /* โควต้า localStorage เต็ม ไม่เป็นไร */ } }
+  } catch (e) { if (my === run) { status('ผิดพลาด: ' + (e.message || e)); mReact('error', 2600); say('มีอะไรผิดพลาด ดูข้อความด้านบนนะ'); } }
+  finally { working--; mSync(); }
+};
+
+// ===== main: subtitle file =====
+$('file').onclick = () => $('fileIn').click();
+$('file2').onclick = () => $('fileIn').click();
+$('fileIn').onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  if (!ai.keys.length) { status('ใส่คีย์ AI ที่เมนู "ตั้งค่า AI" ก่อน'); $('cfg').click(); return; }
+  if (ctl) ctl.abort(); ctl = new AbortController();
+  const my = ++run;
+  try {
+    const txt = await f.text();
+    const cues = /\.lrc$/i.test(f.name) ? C.parseLrc(txt) : C.parseSubtitles(txt);
+    if (!cues.length) return status('อ่านไฟล์ซับไม่ได้ (รองรับ .srt .vtt .lrc)');
+    const vid = vidId($('url2').value.trim());
+    if (vid && playerReady && player.loadVideoById) player.loadVideoById(vid);
+    isLrc = false; lines = cues; showView('player'); working++; mSync(); say('อ่านได้ ' + cues.length + ' บรรทัด กำลังแปลนะ');
+    status(`อ่านได้ ${cues.length} บรรทัด กำลังแปล…`);
+    try { await translateCues(cues, my); } finally { working--; mSync(); }
+  } catch (e) { if (my === run) { status('ผิดพลาด: ' + (e.message || e)); mReact('error', 2600); say('มีอะไรผิดพลาด ดูข้อความด้านบนนะ'); } }
+};
+
+// ===== export =====
+$('dl').onclick = () => {
+  if (!lines.length) return status('ยังไม่มีซับให้ดาวน์โหลด');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + C.toSrt(lines, { bilingual: showOrg })], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'subthai.th.srt'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
+// ===== render loop =====
+setInterval(() => {
+  if (!player || !player.getCurrentTime || !lines.length) return;
+  const c = player.getCurrentTime() - offset;
+  let lo = 0, hi = lines.length - 1, i = -1;                     // หาบรรทัดล่าสุดที่เริ่มแล้ว (binary search)
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (lines[mid].start <= c) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+  const live = i >= 0 && c <= lines[i].end + 0.3;
+  const g = k => lines[k] || { o: '', th: '' }, q = $('subs').children;
+  q[0].textContent = i > 0 ? (g(i - 1).th || g(i - 1).o) : '';
+  q[1].textContent = live ? (g(i).th || g(i).o) : (isLrc && i < 0 ? '♪' : '');
+  q[2].textContent = showOrg && live ? g(i).o : '';
+  q[3].textContent = g(i + 1).th || '';
+}, 200);
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

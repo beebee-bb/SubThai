@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+body{width:330px;background:#0b0407;color:#f6eef0;font:13px system-ui,"Noto Sans Thai",sans-serif;padding:10px;margin:0}
+h4{margin:10px 0 4px;color:#ffb5cb;font-size:12px;font-weight:600}
+input[type=password],input[type=text],select,textarea{width:100%;padding:6px;border-radius:6px;border:1px solid #3a1220;background:#1d0b13;color:#f6eef0;box-sizing:border-box;font:inherit}
+textarea{height:54px;resize:vertical}
+.keyrow{display:flex;gap:4px;align-items:center;margin-bottom:4px}.keyrow input{flex:1;min-width:0}.keyrow span{width:14px;color:#b49aa3}
+.keyrow button{width:auto;padding:4px 7px;background:#2a0f1a;color:#ffb5cb;border:1px solid #6b1c34;font-weight:400}
+.keyrow .tag{font-size:10px;color:#b49aa3;width:36px;text-align:center}
+button{padding:8px;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+.row{display:flex;gap:6px}.row>*{flex:1}
+label.ck{display:flex;gap:6px;align-items:center;margin:3px 0;color:#d9c8ce}
+#go{background:linear-gradient(135deg,#ff2d55,#b0123a);color:#fff}#stop{background:#2a0f1a;color:#ffb5cb;border:1px solid #6b1c34}
+#add{background:none;color:#ffb5cb;border:1px dashed #6b1c34;width:100%;padding:5px;font-weight:400}
+#msg{min-height:16px;color:#ffcc33;margin:6px 0 0;font-size:12px}small{color:#b49aa3}
+img{height:30px;border-radius:8px;vertical-align:middle}
+</style></head><body>
+<div><img src="icons/icon48.png"> <b style="font-size:15px">SubThai</b> <small id="run"></small></div>
+
+<div id="keysum" hidden><h4>API Key</h4><div class="row" style="align-items:center"><span id="keycount" style="flex:3;color:#9be3a8"></span><button id="editkeys" style="background:#2a0f1a;color:#ffb5cb;border:1px solid #6b1c34;font-weight:400">แก้ไขคีย์</button></div></div>
+<div id="keysec">
+<h4>ตั้งค่า API Key ครั้งเดียว ใส่กี่ตัวก็ได้ (แอปใช้ตัวฟรีก่อน ตัวเสียเงินท้ายสุด) — ต้องมี Groq <code>gsk_</code> หรือ Cloudflare <code>cf:ACCOUNTID:TOKEN</code> อย่างน้อย 1 ตัวสำหรับถอดเสียง · Typhoon ใช้ <code>typhoon:คีย์</code> · DeepSeek ใช้ <code>deepseek:คีย์</code></h4>
+<div id="keys"></div>
+<button id="add">+ เพิ่มคีย์</button>
+<button id="savekeys" style="width:100%;margin-top:6px;background:#2a0f1a;color:#ffb5cb;border:1px solid #6b1c34">บันทึกคีย์</button>
+</div>
+<h4>สูตร (ใครฟัง ใครแปล)</h4>
+<select id="recipe"></select>
+<small id="recipehint" style="display:block;margin:3px 0 4px"></small>
+<label class="ck"><input type="checkbox" id="fallback"> สลับคีย์อัตโนมัติเมื่อโควต้าหมด/ใช้ไม่ได้</label>
+
+<h4>ภาษาในเสียง</h4>
+<select id="language">
+  <option value="auto">ตรวจจับอัตโนมัติ</option><option value="en">English</option><option value="ja">日本語</option>
+  <option value="ko">한국어</option><option value="zh">中文</option><option value="es">Español</option>
+  <option value="fr">Français</option><option value="de">Deutsch</option><option value="id">Indonesia</option>
+  <option value="vi">Tiếng Việt</option><option value="ru">Русский</option>
+</select>
+<div class="row">
+  <div><h4>รูปแบบแสดงซับ</h4><select id="mode"><option value="both">แผง + ทับวิดีโอ</option><option value="panel">แผงด้านล่าง</option><option value="overlay">ทับวิดีโอ</option></select></div>
+  <div><h4>ความสูงแผง</h4><select id="h"><option value="25">25%</option><option value="35">35%</option><option value="50">50%</option></select></div>
+</div>
+<label class="ck"><input type="checkbox" id="dual"> แสดงต้นฉบับใต้คำแปล</label>
+<label class="ck"><input type="checkbox" id="context"> จำบริบทบทสนทนา (ชื่อ/สรรพนามคงที่)</label>
+<h4>คำศัพท์/ชื่อเฉพาะ (บรรทัดละ 1 คำ: ต้นฉบับ=คำแปล)</h4>
+<textarea id="glossary" placeholder="Sakura=ซากุระ&#10;Hogwarts=ฮอกวอตส์"></textarea>
+<p id="msg"></p>
+<div class="row"><button id="go">เริ่มแปล</button><button id="stop">หยุด</button></div>
+<button id="lyr" style="width:100%;margin-top:6px;background:#2a0f1a;color:#ffcc33;border:1px solid #6b1c34">🎵 เป็นเพลง? หาเนื้อเพลงมาแปลให้ทั้งเพลง</button>
+<small style="display:block;margin-top:3px">ไม่ต้องฟังเสียง ถูกกว่าและตรงกว่า (~฿0.2 ต่อเพลง) ถ้าไม่เจอเนื้อเพลง ใช้ "เริ่มแปล" แทน</small>
+<script src="subthai-core.js"></script><script src="popup.js"></script></body></html>

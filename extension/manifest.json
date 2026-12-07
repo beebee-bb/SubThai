@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "SubThai",
+  "version": "1.2.0",
+  "description": "Thai subtitles for any tab with sound (YouTube, TikTok, live streams)",
+  "minimum_chrome_version": "109",
+  "permissions": ["tabCapture", "offscreen", "activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*",
+    "https://api.opentyphoon.ai/*",
+    "https://api.deepseek.com/*",
+    "https://api.cloudflare.com/*",
+    "https://lrclib.net/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_icon": "icons/icon48.png" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
