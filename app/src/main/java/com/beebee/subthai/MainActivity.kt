@@ -21,6 +21,26 @@ import android.widget.*
 class MainActivity : Activity() {
     private lateinit var log: TextView
     private lateinit var st: TextView
+    private lateinit var updBtn: Button
+    private var updUrl = "https://github.com/" + BuildConfig.REPO + "/releases/latest/download/SubThai.apk"
+    /** เช็กรุ่นล่าสุดจาก GitHub Releases (แท็ก build-N เทียบกับเลขรอบบิลด์ของแอปนี้) manual = กดเช็กเอง จะบอกผลทุกกรณี */
+    private fun checkUpdate(manual: Boolean) {
+        Thread {
+            try {
+                val c = java.net.URL("https://api.github.com/repos/" + BuildConfig.REPO + "/releases/latest").openConnection() as java.net.HttpURLConnection
+                c.connectTimeout = 8000; c.readTimeout = 8000; c.setRequestProperty("Accept", "application/vnd.github+json"); c.setRequestProperty("User-Agent", "SubThai-app")
+                if (c.responseCode != 200) throw RuntimeException("HTTP " + c.responseCode)
+                val tag = org.json.JSONObject(c.inputStream.bufferedReader().readText()).optString("tag_name")
+                val n = Regex("(\\d+)$").find(tag)?.value?.toIntOrNull() ?: 0
+                runOnUiThread {
+                    if (BuildConfig.BUILD_NO in 1 until n) {
+                        updBtn.text = "⬆ มีรุ่นใหม่ $tag (ตอนนี้ build-${BuildConfig.BUILD_NO}) แตะเพื่ออัปเดต"; updBtn.visibility = View.VISIBLE
+                        petSay("มีรุ่นใหม่แล้วนะ แตะแถบด้านบนเพื่ออัปเดต ✦", "wave", 4500)
+                    } else if (manual) Bus.say(if (BuildConfig.BUILD_NO == 0) "รุ่นนี้บิลด์ในเครื่อง รุ่นล่าสุดบน GitHub คือ $tag" else "เป็นรุ่นล่าสุดแล้ว (build-${BuildConfig.BUILD_NO})")
+                }
+            } catch (e: Exception) { if (manual) runOnUiThread { Bus.say("เช็กอัปเดตไม่ได้ (ต้องต่อเน็ต และ repo ต้องเป็น Public): " + (e.message ?: "")) } }
+        }.start()
+    }
     private lateinit var sv: ScrollView
     private lateinit var mascot: View          // กรอบน้องมาสคอต (รูป + กล่องคำพูด) ใช้ซ่อน/แสดง
     private lateinit var pet: ImageView
@@ -59,6 +79,8 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val sp = getSharedPreferences("p", Context.MODE_PRIVATE)
+        // เช็กอัปเดตอัตโนมัติตอนเปิดแอป (เงียบ ๆ ถ้าเป็นรุ่นล่าสุดอยู่แล้ว)
+        window.decorView.post { checkUpdate(false) }
         Ai.load(this) // คีย์เก็บถาวร ใส่ครั้งเดียวหลังติดตั้ง
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.parseColor("#0B0407")); setPadding(dp(10), dp(10), dp(10), dp(10)) }
         val header = TextView(this).apply { text = "SubThai  •  LIVE"; textSize = 30f; setTextColor(Color.parseColor("#FF2D55")); gravity = android.view.Gravity.CENTER; setPadding(0, dp(12), 0, dp(8)) }
@@ -79,6 +101,12 @@ class MainActivity : Activity() {
             if (clicks.size >= 5) { clicks.clear(); petSay("ว้าย~ แตะรัวๆ น้องเวียนหัวแล้วนะ!", "dizzy", 2500) } else petSay(talk.random(), clickStates.random(), 3000)
         }
         mascot = frame
+        updBtn = Button(this).apply {
+            visibility = View.GONE; setTextColor(Color.WHITE); isAllCaps = false
+            background = android.graphics.drawable.GradientDrawable().apply { setColor(Color.parseColor("#B0123A")); cornerRadius = dp(14).toFloat(); setStroke(dp(2), Color.parseColor("#FFB3C4")) }
+            setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(updUrl))) }
+        }
+        root.addView(updBtn, 0, LinearLayout.LayoutParams(-1, -2))
         root.addView(frame, LinearLayout.LayoutParams(-1, dp(180)))
         val settings = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
         root.addView(Button(this).apply { text = "ตั้งค่า API และซับ"; setOnClickListener { settings.visibility = if (settings.visibility == View.VISIBLE) View.GONE else View.VISIBLE } })
@@ -152,6 +180,8 @@ class MainActivity : Activity() {
                 override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             })
         })
+        settings.addView(TextView(this).apply { text = "รุ่นของแอป: " + (if (BuildConfig.BUILD_NO > 0) "build-${BuildConfig.BUILD_NO}" else "บิลด์ในเครื่อง"); setTextColor(Color.parseColor("#B49AA3")) })
+        settings.addView(Button(this).apply { text = "เช็กอัปเดต"; setOnClickListener { Bus.say("กำลังเช็กรุ่นล่าสุด…"); checkUpdate(true) } })
         settings.addView(Switch(this).apply { text = "สลับคีย์อัตโนมัติ"; setTextColor(Color.WHITE); isChecked = Ai.autoFallback; setOnCheckedChangeListener { _, v -> Ai.autoFallback = v; Ai.save(this@MainActivity) } })
         settings.addView(TextView(this).apply { text = "ใส่ครั้งเดียว • เก็บในเครื่องนี้ • ใส่กี่ตัวก็ได้ ใช้ตัวฟรีก่อน • ต้องมี Groq (gsk_…) หรือ Cloudflare (cf:ACCOUNTID:TOKEN) • Typhoon ใช้ typhoon:คีย์ • DeepSeek ใช้ deepseek:คีย์"; setTextColor(Color.LTGRAY) })
         val row = LinearLayout(this)
