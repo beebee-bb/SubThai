@@ -33,7 +33,7 @@ async function begin(m) {
     ai: null, tr: null, stream: null, playCtx: null, anaCtx: null, node: null,
   };
   s.ai = new C.AiChain({ keys: m.keys, autoFallback: o.autoFallback !== false, recipe: o.recipe, onStatus: say });
-  s.tr = new C.Translator(s.ai, { contextSize: o.context === false ? 0 : 4, glossary: parseGlossary(o.glossary) });
+  s.tr = new C.Translator(s.ai, { contextSize: o.context === false ? 0 : 4, glossary: parseGlossary(o.glossary), style: o.style });
   if (!s.ai.hasProvider('groq', 'cf')) { say('ต้องใส่คีย์ Groq (gsk_...) หรือ Cloudflare (cf:...) เพื่อถอดเสียง'); stop(); return; }
 
   say('ขอจับเสียงแท็บ…');

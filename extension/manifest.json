@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SubThai",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Thai subtitles for any tab with sound (YouTube, TikTok, live streams)",
   "minimum_chrome_version": "109",
   "permissions": ["tabCapture", "offscreen", "activeTab", "scripting", "storage"],

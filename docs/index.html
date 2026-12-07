@@ -1,58 +1,101 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SubThai | ซับไทยให้ทุกคลิป ทุกเพลง ทุกไลฟ์</title>
-<meta name="description" content="แปลเสียงและเนื้อเพลงจาก YouTube, TikTok และซีรีแนวตั้งเป็นซับไทยแบบเรียลไทม์">
-<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0407">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubThai</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a0509">
 <style>
-:root{--bg:#0b0407;--card:#170a10;--line:#3a1220;--red:#ff2d55;--red2:#b0123a;--pink:#ffb3c4;--fg:#f6eef0;--mut:#b49aa3;--gold:#ffcc33}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1000px 600px at 80% -10%,#4a0b1f 0,transparent 60%),radial-gradient(800px 500px at -10% 30%,#2a0713 0,transparent 55%),var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-nav b{display:flex;align-items:center;gap:10px;font-size:1.2rem}nav img{height:38px;border-radius:10px}
-nav a.l{color:var(--mut);text-decoration:none;margin-left:16px;font-size:.95rem}nav a.l:hover{color:#fff}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 50px}
-.badge{display:inline-block;border:1px solid var(--line);background:#1d0b13;color:var(--pink);border-radius:99px;padding:3px 12px;font-size:.85rem}
-h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin:14px 0}
-h1 span{background:linear-gradient(90deg,#fff,var(--red) 60%,#ff7a95);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:1.1rem;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:#1d0b13;color:var(--fg);text-decoration:none;font-weight:700;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn.main{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;box-shadow:0 8px 30px -8px var(--red)}
-.btn:hover{transform:translateY(-2px)}.btn.off{opacity:.45;pointer-events:none}
-.note{color:var(--mut);font-size:.85rem}
-.art{position:relative;display:grid;place-items:center}
-.art::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff2d5566,transparent 70%);filter:blur(20px)}
-.art img{position:relative;width:min(380px,78%);border-radius:28%;box-shadow:0 0 0 2px #ff2d5555,0 20px 80px -10px #ff2d55aa;animation:fl 6s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-10px)}}
-@media(prefers-reduced-motion:reduce){.art img{animation:none}html{scroll-behavior:auto}}
-section{padding:34px 0}h2{font-size:1.7rem;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:linear-gradient(180deg,#1b0b12,var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
-.card i{font-style:normal;font-size:1.8rem}.card h3{margin:8px 0 4px}.card p{margin:0;color:var(--mut);font-size:.95rem}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
-.phone{border:2px solid var(--line);border-radius:26px;overflow:hidden;background:#000;max-width:340px;margin:auto;box-shadow:0 20px 60px -20px var(--red)}
-.vid{height:190px;background:linear-gradient(135deg,#2a0713,#6b0f2b);display:grid;place-items:center}
-.vid b{width:56px;height:56px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:1.4rem}
-.subs{background:#0f1115;padding:14px;text-align:center;min-height:170px}
-.subs .p{color:#6f7480;font-size:.85rem}.subs .c{color:var(--gold);font-weight:700;font-size:1.25rem;margin:6px 0 2px}.subs .o{color:#cfd3da;font-size:.85rem}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 56px;position:relative}
-ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:700}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700}details ol{color:var(--mut);margin:10px 0 0;padding-left:20px}details li{margin:4px 0}
-code{background:#2a0f1a;padding:1px 7px;border-radius:6px;color:var(--pink)}
-.keys a{color:var(--pink)}
-footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--mut);font-size:.9rem;text-align:center}
-@media(max-width:780px){.hero,.demo{grid-template-columns:1fr}.art{order:-1}nav a.l{display:none}}
+:root{--v:2;--bg:#0b0407;--card:#170a10;--line:#3a1220;--line2:#5a1b30;--red:#ff2d55;--red2:#b0123a;--pink:#ffb3c4;--fg:#f6eef0;--mut:#b49aa3;--gold:#ffcc33}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif}
+body{display:flex;height:100dvh;overflow:hidden;background:radial-gradient(900px 600px at 85% -10%,#4a0b1f 0,transparent 60%),radial-gradient(700px 500px at -10% 40%,#2a0713 0,transparent 55%),var(--bg)}
+button,input,select,textarea{font:inherit}
+button{padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:#220d16;color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--red)}
+button.go{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;color:#fff;font-weight:700}
 
+/* ---- เมนูข้าง ---- */
+#side{width:236px;flex:none;padding:22px 18px;border-right:1px solid var(--line);background:linear-gradient(180deg,#14070c,#0d0508);display:flex;flex-direction:column;gap:22px;overflow:auto}
+.logo,.brand{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;letter-spacing:.5px;text-decoration:none;color:#fff;line-height:1}
+.logo{font-size:2rem;text-shadow:0 0 18px #ff2d5588}.logo b,.brand b{color:var(--red);font-weight:700;text-shadow:0 0 18px #ff2d55aa}
+#side nav{display:flex;flex-direction:column;gap:12px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,#1b0b12,#14080d);color:var(--fg);font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;text-align:left}
+.nv i{font-style:normal;color:var(--red);width:1.2em;text-align:center}
+.nv:hover{border-color:var(--red)}.nv.on{background:linear-gradient(135deg,#8a1230,#5a0c20);border-color:var(--red);box-shadow:0 8px 26px -12px var(--red)}.nv.on i{color:#fff}
+
+/* ---- พื้นที่หลัก ---- */
+main{flex:1;min-width:0;height:100%;overflow:auto;position:relative}
+.view{min-height:100%;padding:22px}
+#v-player{padding:0;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+
+/* ---- หน้าหลัก ---- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line2);border-radius:28px;overflow:hidden;min-height:min(760px,calc(100dvh - 44px));background:linear-gradient(180deg,#1a0a11,#10060a);box-shadow:0 0 0 1px #ff2d5510,0 30px 80px -40px var(--red)}
+.art{position:relative;min-height:260px;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 30%;-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent)}
+.panel{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.brand{font-size:clamp(2.4rem,5vw,3.6rem);text-align:center;margin:0}.brand span{color:#fff}
+.tagline{margin:-6px 0 0;text-align:center;color:var(--pink);letter-spacing:.14em;font-size:1rem}
+.form{border:1px solid var(--line2);border-radius:22px;padding:18px;background:#14080d99}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tb{padding:13px 8px;border-radius:12px;border:1px solid var(--line2);background:#120609;color:var(--fg);font-weight:600}
+.tb.on{background:linear-gradient(135deg,#8a1230,#5a0c20);border-color:var(--red)}
+.fld{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line2);background:#1a0a10;color:var(--fg);font-size:1rem}
+.fld:focus{outline:2px solid #ff2d5566;border-color:var(--red)}.fld::placeholder{color:#8d6f79}
+.hint{margin:10px 2px 0;color:var(--mut);font-size:.88rem}.hint b{color:var(--pink)}
+.cta{display:flex;gap:12px;align-items:stretch;margin-top:18px}
+.big{flex:1;padding:18px 14px;font-size:1.25rem;border-radius:16px;box-shadow:0 10px 34px -10px var(--red);border:1px solid #ff7a95}
+.keyb{display:flex;align-items:center;gap:8px;padding:0 18px;border-radius:16px;white-space:nowrap}
+.keyb b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1b00;font-size:.85rem}
+#hstatus{min-height:1.2em;margin:12px 2px 0;color:var(--gold);font-size:.9rem}
+.hidden{display:none!important}
+#mascot{position:fixed;right:12px;bottom:14px;width:var(--mw,110px);z-index:40;user-select:none;filter:drop-shadow(0 6px 14px #000b)}
+#mascot img{width:100%;display:block;pointer-events:none}
+#bubble{position:absolute;right:0;bottom:calc(100% + 6px);width:max-content;max-width:min(240px,70vw);text-align:left;line-height:1.35;background:rgba(22,8,13,.95);border:2px solid #ffb3c4;color:#fff;border-radius:16px;padding:8px 12px;font-size:.85rem;box-shadow:0 0 14px #ff2d5566,0 3px 10px #000a;pointer-events:none}
+body[data-view=player] #mascot{bottom:10px;width:calc(var(--mw,110px)*.55);opacity:.92}
+
+/* ---- เพลงที่เก็บไว้ ---- */
+#v-lib h2{margin:4px 0 4px;font-size:1.6rem}#v-lib .sub{color:var(--mut);margin:0 0 18px}
+#libList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.song{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#1b0b12,var(--card));border:1px solid var(--line2);border-radius:16px;padding:10px;cursor:pointer}
+.song:hover{border-color:var(--red)}.song img{width:96px;height:54px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.song span{flex:1;min-width:0;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.song button{padding:4px 9px;color:var(--mut)}
+.libtools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.libtools button{padding:8px 14px}
+.empty{color:var(--mut);padding:30px 4px}
+
+/* ---- หน้าเล่น ---- */
+#pbar{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#14080d;border-bottom:1px solid var(--line)}
+#status{color:var(--gold);font-size:.88rem;flex:1;min-width:0}
+#video{flex:var(--v) 1 0;background:#000;min-height:0}
+#video iframe,#video div{width:100%;height:100%}
+#tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;padding:6px;background:#14080d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.85rem}
+#subs{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 16px;gap:6px;overflow:hidden;background:radial-gradient(600px 200px at 50% 100%,#2a0713,transparent)}
+.prev,.next{color:var(--mut);font-size:.9rem}
+.cur{font-size:1.55rem;font-weight:700;color:var(--gold);line-height:1.35;text-shadow:0 0 14px #ff2d5555}
+.org{font-size:1rem;color:#d8c8ce}
+
+/* ---- ตั้งค่า ---- */
+dialog{background:#170a10;color:var(--fg);border:1px solid var(--line2);border-radius:18px;max-width:92vw;width:460px;box-shadow:0 30px 80px -20px #000}
+dialog::backdrop{background:#000a}
+dialog textarea{width:100%;height:96px;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid var(--line2);background:#1a0a10;color:var(--fg);font:13px ui-monospace,monospace;resize:vertical}
+dialog label{display:flex;gap:6px;align-items:center;margin:4px 0}dialog small{color:var(--mut)}
+dialog select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line2);background:#1a0a10;color:var(--fg);margin:4px 0}
+
+/* ---- มือถือ: เมนูข้างกลายเป็นแถบบน ---- */
+@media(max-width:860px){
+ body{flex-direction:column}
+ #side{width:100%;flex-direction:row;align-items:center;gap:10px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+ .logo{font-size:1.4rem}#side nav{flex-direction:row;gap:6px}
+ .nv{width:auto;padding:9px 12px;font-size:.85rem;gap:6px;white-space:nowrap;border-radius:11px}.nv:not(.on) .tx{display:none}#side nav{flex:1;justify-content:flex-end}
+ .view{padding:12px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .art{height:230px;min-height:0}.art img{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);object-position:55% 25%}
+ .panel{padding:8px 16px 20px;margin-top:-30px;position:relative}
+ .big{font-size:1.1rem}
+}
 /* ===== คู่มือ: คีย์ + ค่าใช้จ่าย ===== */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .tab{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#1d0b13;color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
 .tab:hover{color:#fff}.tab[aria-selected=true]{background:linear-gradient(135deg,var(--red),var(--red2));border-color:transparent;color:#fff;box-shadow:0 8px 26px -10px var(--red)}
-.panel[hidden]{display:none}
+.gpanel[hidden]{display:none}
 .tcard{background:linear-gradient(180deg,#1b0b12,var(--card));border:1px solid var(--line);border-radius:18px;padding:6px 18px 14px;overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;min-width:540px;color:inherit}
 .tbl th{text-align:left;color:var(--pink);font-size:.85rem;font-weight:600;padding:14px 12px 10px 0;border-bottom:1px solid var(--line)}
@@ -83,42 +126,118 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var
 .dlcard details ol{margin:10px 0 0;padding-left:20px;color:#d8a9b8;font-size:.9rem}.dlcard details li{margin:5px 0}
 .dlcard .hint{margin:8px 0 0;color:var(--mut);font-size:.82rem;min-height:1em}.dlcard .hint a{color:var(--pink)}
 @media(max-width:820px){.dlgrid{grid-template-columns:1fr}}
+
+/* คู่มือ/ดาวน์โหลดในแอป */
+#v-dl,#v-guide{max-width:1100px}
+#v-dl h2,#v-guide h2{font-size:1.5rem;margin:0 0 6px}#v-guide .sub,#v-dl .sub{color:var(--mut);margin:0 0 18px}
+#v-guide details,#v-dl details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}
+#v-guide summary,#v-dl summary{cursor:pointer;font-weight:700}
+#v-guide code,#v-dl code{background:#2a0f1a;padding:1px 7px;border-radius:6px;color:var(--pink)}
+#v-guide .keys a,#v-dl a{color:var(--pink)}#v-dl a.dlbtn{color:#fff}
+#v-dl .note{color:var(--mut);font-size:.9rem}
+#v-guide .gtools{margin:16px 0 4px}
 </style></head><body>
-<div class="wrap">
-<nav><b><img src="icons/icon-192.png" alt="">SubThai</b><div><a class="l" href="#features">ฟีเจอร์</a><a class="l" href="#install">ติดตั้ง</a><a class="l" href="#guide">คู่มือ</a></div></nav>
+<aside id="side">
+ <a class="logo" href="index.html" title="หน้าแรก"><span>Sub</span><b>Thai</b></a>
+ <nav>
+  <button class="nv on" data-v="home" title="หน้าหลัก"><i>⌂</i><span class="tx">หน้าหลัก</span></button>
+  <button class="nv" data-v="lib" title="เพลงที่เก็บไว้"><i>▤</i><span class="tx">เพลงที่เก็บไว้</span></button>
+  <button class="nv" data-v="player" id="navPlay" hidden><i>▶</i><span class="tx">กำลังเล่น</span></button>
+  <button class="nv" data-v="guide" title="คู่มือ"><i>📖</i><span class="tx">คู่มือ</span></button>
+  <button class="nv" data-v="dl" title="ดาวน์โหลด"><i>↓</i><span class="tx">ดาวน์โหลด</span></button>
+  <button class="nv" id="cfg" title="ตั้งค่า AI"><i>⚙</i><span class="tx">ตั้งค่า AI</span></button>
+ </nav>
+</aside>
+<main>
 
-<header class="hero">
- <div>
-  <span class="badge">🦇 ฟรี · AI สลับเองเมื่อโควต้าหมด</span>
-  <h1>ดูให้รู้เรื่อง<br><span>ซับไทยทุกคลิป</span></h1>
-  <p class="lead">ฟังเพลงแล้วอยากรู้ว่าแปลว่าอะไร ดูไลฟ์ต่างชาติแล้วไม่เข้าใจ หรือซีรีแนวตั้งที่ไม่มีซับไทย SubThai แปลเป็นซับไทยในกล่องข้างล่างวิดีโอให้อ่านทันที</p>
-  <div class="cta">
-   <a class="btn main" href="app.html">▶ เปิดเว็บแอป</a>
-   <a class="btn" href="#install">⬇ ดาวน์โหลด (เว็บแอป · APK · ส่วนขยาย)</a>
+<section class="view" id="v-home">
+ <div class="hero">
+  <div class="art"><img src="icons/hero.jpg" alt="SubThai"></div>
+  <div class="panel">
+   <h1 class="brand"><span>Sub</span><b>Thai</b></h1>
+   <p class="tagline">ฟัง ✦ แปล ✦ ดูซับไทย ครบในที่เดียว</p>
+   <div class="form">
+    <div class="tabs"><button class="tb on" data-t="t-link">🔗 จากลิงก์ YouTube</button><button class="tb" data-t="t-file">📄 จากไฟล์ซับ</button></div>
+
+    <div id="t-link">
+     <input class="fld" id="url" placeholder="วางลิงก์เพลงหรือวิดีโอ YouTube ที่ต้องการแปล…" autocomplete="off" spellcheck="false">
+     <p class="hint">ใช้ได้กับเพลงที่มีเนื้อเพลงใน <b>LRCLIB</b> (ฟรี) · ถ้าไม่พบ ใช้แท็บ "จากไฟล์ซับ" แทน</p>
+     <div class="cta"><button class="go big" id="go">✦ เริ่มแปล ✦</button><button class="keyb" type="button"><b class="keyn">0</b> คีย์ AI</button></div>
+    </div>
+
+    <div id="t-file" hidden>
+     <input class="fld" id="url2" placeholder="ลิงก์ YouTube ที่จะเล่นพร้อมซับ (ไม่ใส่ก็ได้)" autocomplete="off" spellcheck="false">
+     <p class="hint">เลือกไฟล์ <b>.srt .vtt .lrc</b> แล้วแปลทั้งไฟล์ทันที</p>
+     <div class="cta"><button class="go big" id="file">✦ เลือกไฟล์ซับแล้วแปล ✦</button><button class="keyb" type="button"><b class="keyn">0</b> คีย์ AI</button></div>
+     <input type="file" id="fileIn" accept=".srt,.vtt,.lrc,text/plain" hidden>
+    </div>
+    <div id="hstatus"></div>
+   </div>
   </div>
-  <div class="note" id="msg">เว็บแอปใช้ได้ทันทีบนทุกเครื่อง · APK สำหรับแอนดรอยด์ · ส่วนขยายสำหรับ Chrome/Edge บนคอมพิวเตอร์</div>
-  <div class="note" style="margin-top:6px"><a href="#guide" style="color:var(--pink)">📖 คู่มือ: สมัครคีย์ฟรี และค่าใช้จ่ายโดยประมาณ →</a></div>
- </div>
- <div class="art"><img src="icons/icon-512.png" alt="SubThai"></div>
-</header>
-
-<section id="features"><h2>ทำอะไรได้บ้าง</h2><p class="sub">เลือกใช้ตามที่คุณดู</p>
- <div class="grid">
-  <div class="card"><i>🎵</i><h3>เนื้อเพลงแปลไทย</h3><p>ค้นเนื้อเพลงจริงจาก LRCLIB แล้วแปลเป็นไทย อ่านได้ทั้งเพลง เลื่อนย้อนดูได้</p></div>
-  <div class="card"><i>📡</i><h3>ไลฟ์และคลิปต่างชาติ</h3><p>จับเสียงที่กำลังเล่น ถอดเสียงแล้วแปลเป็นซับไทยต่อเนื่อง ใช้กับ YouTube และ TikTok</p></div>
-  <div class="card"><i>🎬</i><h3>ซีรีแนวตั้ง</h3><p>อ่านซับจีน/อังกฤษที่ฝังในภาพ แล้วแปลเป็นไทย (ในแอป APK)</p></div>
-  <div class="card"><i>🔁</i><h3>AI ฟรีสลับอัตโนมัติ</h3><p>Gemini → Groq → OpenRouter ตัวไหนโควต้าหมดก็สลับตัวถัดไปเอง</p></div>
  </div>
 </section>
 
-<section><div class="demo">
- <div><h2>แบ่งจอ อ่านไป ดูไป</h2><p class="sub">วิดีโออยู่ด้านบน (หรือด้านซ้ายบน Fold) ซับไทยอยู่อีกช่องที่เลื่อนอ่านย้อนหลังได้ ไม่ต้องรีบอ่านให้ทัน</p>
-  <ol class="steps"><li>เปิด SubThai แล้วกดเริ่ม</li><li>เปิดแบ่งจอกับ YouTube / TikTok</li><li>กดเล่น ซับไทยขึ้นเอง</li></ol></div>
- <div class="phone"><div class="vid"><b>▶</b></div>
-  <div class="subs"><div class="p">I'll wait for you tonight</div><div class="c">ฉันจะรอเธออยู่ในคืนนี้</div><div class="o">(I'll wait for you tonight)</div><div class="p" style="margin-top:8px">Under the silver moon</div></div></div>
-</div></section>
+<section class="view" id="v-lib" hidden>
+ <h2>▤ เพลงที่เก็บไว้</h2><p class="sub">เพลงที่แปลเสร็จแล้วจะเก็บในเครื่องนี้ กดเพื่อเปิดซ้ำได้ทันที ไม่เสียโควต้า AI</p>
+ <div class="libtools"><button id="bk">⬇ สำรองข้อมูล</button><button id="rs">⬆ นำเข้าข้อมูล</button><input type="file" id="rsIn" accept=".json,application/json" hidden></div>
+ <div id="libList"></div>
+</section>
 
-<section id="install"><div class="dlbox">
+<section class="view" id="v-player" hidden>
+ <div id="pbar"><button id="back">← หน้าหลัก</button><span id="status">พร้อมใช้งาน</span></div>
+ <div id="video"><div id="player"></div></div>
+ <div id="tools">
+  <button id="split">สัดส่วน: 2/3</button>
+  <button id="orgBtn">ต้นฉบับ: เปิด</button>
+  <button id="m">−0.5s</button><span id="off">0.0s</span><button id="p">+0.5s</button>
+  <button id="file2" title="เลือกไฟล์ซับ .srt .vtt .lrc มาแปลแล้วเล่นพร้อมวิดีโอ">📄 ไฟล์ซับ</button>
+  <button id="dl" title="ดาวน์โหลดซับที่แปลแล้วเป็น SRT">⬇ SRT</button>
+ </div>
+ <div id="subs"><div class="prev"></div><div class="cur">วางลิงก์เพลงแล้วกด "เริ่มแปล"</div><div class="org"></div><div class="next"></div></div>
+</section>
+
+<section class="view" id="v-guide" hidden><h2>คู่มือ</h2><p class="sub">สมัครคีย์ AI ฟรี และดูว่าใช้แล้วเสียเท่าไร · คีย์เก็บในเครื่องคุณเท่านั้น ไม่ผ่านเซิร์ฟเวอร์ของเรา</p>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t-keys" aria-selected="true" aria-controls="p-keys">🔑 สมัครคีย์</button>
+  <button class="tab" role="tab" id="t-cost" aria-selected="false" aria-controls="p-cost">💰 ค่าใช้จ่าย</button>
+ </div>
+
+ <div class="gpanel keys" id="p-keys" role="tabpanel" aria-labelledby="t-keys"><div class="tcard"><table class="tbl">
+  <thead><tr><th>ค่าย</th><th>สมัครคีย์</th><th>ใช้ทำอะไร</th></tr></thead><tbody>
+   <tr><td>Groq <span class="tag must">จำเป็น</span></td><td><a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com</a></td><td>ฟังเสียงแล้วถอดเป็นข้อความ · ฟรี ไม่ต้องใช้บัตร</td></tr>
+   <tr><td>Gemini <span class="tag rec">แนะนำ</span></td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a></td><td>แปลเป็นไทย · ฟรี มีโควตารายวัน</td></tr>
+   <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai</a></td><td>ตัวสำรองตอนค่ายอื่นเต็ม · บางโมเดลฟรี</td></tr>
+   <tr><td>Typhoon <span class="tag new">ใหม่</span></td><td><a href="https://playground.opentyphoon.ai" target="_blank" rel="noopener">opentyphoon.ai</a></td><td>โมเดลภาษาไทย · ฟรี ไม่ต้องใช้บัตร · ใส่เป็น <code>typhoon:คีย์</code></td></tr>
+   <tr><td>Cloudflare <span class="tag new">ใหม่</span></td><td><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">cloudflare.com</a></td><td>ฟังเสียงสำรอง · ฟรีวันละราว 200 นาที · ใส่เป็น <code>cf:ACCOUNTID:TOKEN</code></td></tr>
+   <tr><td>DeepSeek <span class="tag new">ใหม่</span></td><td><a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a></td><td>แปลราคาถูกมาก · ไม่ฟรี จ่ายตามที่ใช้ · ใส่เป็น <code>deepseek:คีย์</code></td></tr>
+  </tbody></table></div>
+  <p class="gnote">ใส่คีย์แค่ครั้งเดียวหลังติดตั้ง ใส่กี่ตัวก็ได้ ไม่ต้องเรียงลำดับ แอปใช้ตัวฟรีก่อน ตัวเสียเงินท้ายสุด และสลับเองเมื่อตัวไหนเต็ม · ต้องมี Groq หรือ Cloudflare อย่างน้อย 1 ตัวสำหรับถอดเสียง · Typhoon เก็บข้อมูลที่ส่งไปเพื่อพัฒนาโมเดล ไม่ควรใช้กับคลิปส่วนตัว</p>
+  <div class="gtools"><button class="go" id="gKeys">✦ ใส่คีย์เลย</button></div></div>
+
+ <div class="gpanel" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
+  <div class="tcard"><table class="tbl">
+   <thead><tr><th>ดูอะไร</th><th>เสียเท่าไร</th><th>ถ้าใช้ฟรีได้ประมาณ</th></tr></thead><tbody>
+    <tr><td>🎵 เพลง (เนื้อเพลงแปลไทย)</td><td data-l="เสียเท่าไร">~$0.005 <span class="baht">(฿0.2)</span> ต่อเพลง</td><td data-l="ฟรีได้">หลายร้อยเพลงต่อวัน</td></tr>
+    <tr><td>📡 ไลฟ์ / คลิปต่างชาติ (ฟังเสียง)</td><td data-l="เสียเท่าไร">~$0.19 <span class="baht">(฿6)</span> ต่อชั่วโมง</td><td data-l="ฟรีได้">30–80 นาทีต่อวัน</td></tr>
+    <tr><td>🎬 ซีรีแนวตั้ง (อ่านซับจากภาพ · แอนดรอยด์)</td><td data-l="เสียเท่าไร">~$0.62 <span class="baht">(฿21)</span> ต่อชั่วโมง</td><td data-l="ฟรีได้">ราว 12 นาทีต่อวัน*</td></tr>
+   </tbody></table></div>
+  <p class="gnote">ซีรีแนวตั้งแพงสุดเพราะแอปส่งภาพหน้าจอให้ AI อ่านทุก 3 วินาที (ราว 20 ภาพต่อนาที) · ปิดโหมด "อ่านซับจากภาพ" ถ้าซีรีมีเสียงพูดอยู่แล้ว ใช้ฟังเสียงแทนจะถูกกว่า</p>
+
+  <h3 style="margin:22px 0 10px;font-size:1.15rem">ดูคลิปด้วยการฟังเสียง: เลือกค่ายแล้วเสียเท่าไร</h3>
+  <div class="tcard"><table class="tbl">
+   <thead><tr><th>แบบที่ใช้</th><th>ดูวิดีโอ 1 ชั่วโมง</th><th>เติม $5 <span class="baht">(฿165)</span> ดูได้ประมาณ</th></tr></thead><tbody>
+    <tr><td>Groq ทั้งสาย <span class="tag rec">แนะนำ</span></td><td data-l="ต่อ 1 ชม.">~$0.19 <span class="baht">(฿6)</span></td><td data-l="เติม $5 ดูได้">~27 ชั่วโมง</td></tr>
+    <tr><td>Groq ฟัง + Gemini แปล</td><td data-l="ต่อ 1 ชม.">~$0.17 <span class="baht">(฿5)</span></td><td data-l="เติม $5 ดูได้">~30 ชั่วโมง</td></tr>
+    <tr><td>ปิดโหมด "จำบริบท" (ถูกสุด)</td><td data-l="ต่อ 1 ชม.">~$0.11 <span class="baht">(฿4)</span></td><td data-l="เติม $5 ดูได้">~44 ชั่วโมง</td></tr>
+    <tr><td>Groq ฟัง + DeepSeek แปล <span class="tag new">ใหม่</span></td><td data-l="ต่อ 1 ชม.">~$0.14 <span class="baht">(฿5)</span></td><td data-l="เติม $5 ดูได้">~35 ชั่วโมง</td></tr>
+    <tr><td>ฟรีทั้งสาย: Groq ฟัง + Typhoon แปล <span class="tag new">ใหม่</span></td><td data-l="ต่อ 1 ชม.">ฟรี</td><td data-l="ได้ประมาณ">ราว 200 นาทีต่อวัน*</td></tr>
+   </tbody></table></div>
+  <p class="gnote">🎛️ <b>เลือกสูตรเองได้</b> ในหน้าตั้งค่าของแอป ช่อง "สูตร (ใครฟัง ใครแปล)" เลือกให้ตรงกับแถวในตารางนี้ได้เลย ตัวที่เลือกจะทำงานก่อน ตัวอื่นที่ใส่คีย์ไว้เป็นสำรองเมื่อพัง · ถ้าไม่เลือก แอปใช้ "อัตโนมัติ" (ฟรีก่อน เสียเงินทีหลัง)</p>
+  <p class="gnote">ตัวอย่าง: ดูวันละ 1 ชั่วโมงทั้งเดือน แบบ Groq ทั้งสาย ≈ ฿190 ต่อเดือน · ตัวเลขทั้งหมดเป็นค่าประมาณ ($1 ≈ ฿33) · ช่วงที่ไม่มีคนพูดไม่เสียเงิน · ถ้าโควตาฟรีหมดจะขึ้น 429 รอสักพักหรือใส่คีย์เพิ่มได้<br>* เป็นการคาดการณ์: ซีรีแนวตั้งคิดจากโควตาฟรีของ Gemini ที่ผมยังยืนยันของรุ่นปัจจุบันไม่ได้ · Typhoon ต้องไม่มีเพดานต่อวันจริงตามที่ประกาศ · ป้าย "ใหม่" คือค่ายที่เพิ่งเพิ่มเข้าแอป ยังไม่เคยทดสอบกับบริการจริง</p>
+ </div>
+</section>
+
+<section class="view" id="v-dl" hidden><div class="dlbox">
  <h2>🦇 SubThai · ดาวน์โหลด</h2>
  <p class="sub">ดูคลิป ฟังเพลง ดูไลฟ์ ให้ได้ซับไทยทุกที่ เลือกตามอุปกรณ์ของคุณ</p>
  <div class="dlgrid">
@@ -152,82 +271,316 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var
    <a class="dlbtn" id="ext" href="downloads/subthai-extension.zip" download data-file="downloads/subthai-extension.zip">↓ ดาวน์โหลดส่วนขยาย</a>
    <details><summary>วิธีติดตั้ง</summary><ol>
     <li>กด "ดาวน์โหลดส่วนขยาย" แล้วแตกไฟล์ซิป</li>
-    <li>เปิดแท็บใหม่ พิมพ์ <code>chrome://extensions</code> <button class="btn" style="padding:2px 10px;font-size:.8rem" onclick="navigator.clipboard.writeText('chrome://extensions');this.textContent='คัดลอกแล้ว'">คัดลอก</button></li>
+    <li>เปิดแท็บใหม่ พิมพ์ <code>chrome://extensions</code> <button style="padding:2px 10px;font-size:.8rem" onclick="navigator.clipboard.writeText('chrome://extensions');this.textContent='คัดลอกแล้ว'">คัดลอก</button></li>
     <li>เปิดสวิตช์ Developer mode มุมขวาบน แล้วกด Load unpacked เลือกโฟลเดอร์ <code>subthai-extension</code> ที่แตกได้ (ต้องเห็นไฟล์ manifest.json ข้างใน)</li>
     <li>เปิดวิดีโอ กดเล่น แล้วกดไอคอน SubThai ในแท็บนั้น ใส่คีย์ กด "เริ่มแปล" (หรือกด 🎵 ถ้าเป็นเพลง)</li></ol></details>
   </div>
 
  </div>
- <div class="note" style="margin-top:14px">ไม่มีคีย์ AI? ดูวิธีสมัครฟรีและค่าใช้จ่ายที่ <a href="#guide" style="color:var(--pink)">คู่มือ</a></div>
+ <div class="note" style="margin-top:14px">ไม่มีคีย์ AI? ดูวิธีสมัครฟรีและค่าใช้จ่ายที่ <a href="#guide" data-go="guide">คู่มือ</a></div>
 </div></section>
+</main>
+<div id="mascot" aria-live="polite"><div id="bubble" class="hidden"></div></div>
 
-<section id="guide"><h2>คู่มือ</h2><p class="sub">สมัครคีย์ AI ฟรี และดูว่าใช้แล้วเสียเท่าไร · คีย์เก็บในเครื่องคุณเท่านั้น ไม่ผ่านเซิร์ฟเวอร์ของเรา</p>
- <div class="tabs" role="tablist">
-  <button class="tab" role="tab" id="t-keys" aria-selected="true" aria-controls="p-keys">🔑 สมัครคีย์</button>
-  <button class="tab" role="tab" id="t-cost" aria-selected="false" aria-controls="p-cost">💰 ค่าใช้จ่าย</button>
- </div>
+<dialog id="dlg"><b>ตั้งค่า AI (ฟรีทั้งหมด)</b><br><small>ใส่คีย์ได้หลายตัว บรรทัดละ 1 คีย์ ไม่ต้องเรียงลำดับ แอปใช้ตัวฟรีก่อน ตัวเสียเงินท้ายสุด และสลับเองเมื่อโควต้าหมด รู้ค่ายจากหน้าคีย์ (gsk_ = Groq, AIza = Gemini, sk-or- = OpenRouter) ส่วน Typhoon ใช้ typhoon:คีย์ · DeepSeek ใช้ deepseek:คีย์ · เว็บอาจเรียก Typhoon/DeepSeek ไม่ได้เพราะเบราว์เซอร์บล็อก (CORS) แอปจะข้ามไปตัวถัดไปเอง คีย์เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</small>
+ <textarea id="keys" spellcheck="false" autocomplete="off" placeholder="AIza...&#10;gsk_...&#10;typhoon:...&#10;deepseek:..."></textarea>
+ <label><input type="checkbox" id="vMascot"> แสดงน้องมาสคอต</label>
+ <label style="gap:10px">ขนาดน้อง <select id="vMsize" style="width:auto;margin:0"><option value="84">เล็ก</option><option value="110">กลาง</option><option value="140">ใหญ่</option></select></label>
+ <b style="font-size:.85rem">สูตร (ใครแปล)</b>
+ <select id="recipe" style="width:100%;padding:7px;border-radius:8px;border:0;background:#262a33;color:var(--fg);margin:4px 0"></select>
+ <small id="recipehint" style="display:block;margin-bottom:6px"></small>
+ <label><input type="checkbox" id="fb"> สลับคีย์อัตโนมัติเมื่อโควต้าหมด/ใช้ไม่ได้</label>
+ <b style="font-size:.85rem">สไตล์การแปล</b>
+ <select id="style" style="width:100%;padding:7px;border-radius:8px;border:0;background:#262a33;color:var(--fg);margin:4px 0 8px"></select>
+ <small>คำศัพท์/ชื่อเฉพาะ (บรรทัดละ 1 คำ: ต้นฉบับ=คำแปล)</small>
+ <textarea id="gloss" spellcheck="false" placeholder="Sakura=ซากุระ"></textarea>
+ <small id="keyinfo"></small><br><br>
+ <button class="go" id="save">บันทึก</button> <button id="close">ปิด</button></dialog>
 
- <div class="panel keys" id="p-keys" role="tabpanel" aria-labelledby="t-keys"><div class="tcard"><table class="tbl">
-  <thead><tr><th>ค่าย</th><th>สมัครคีย์</th><th>ใช้ทำอะไร</th></tr></thead><tbody>
-   <tr><td>Groq <span class="tag must">จำเป็น</span></td><td><a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com</a></td><td>ฟังเสียงแล้วถอดเป็นข้อความ · ฟรี ไม่ต้องใช้บัตร</td></tr>
-   <tr><td>Gemini <span class="tag rec">แนะนำ</span></td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a></td><td>แปลเป็นไทย · ฟรี มีโควตารายวัน</td></tr>
-   <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai</a></td><td>ตัวสำรองตอนค่ายอื่นเต็ม · บางโมเดลฟรี</td></tr>
-   <tr><td>Typhoon <span class="tag new">ใหม่</span></td><td><a href="https://playground.opentyphoon.ai" target="_blank" rel="noopener">opentyphoon.ai</a></td><td>โมเดลภาษาไทย · ฟรี ไม่ต้องใช้บัตร · ใส่เป็น <code>typhoon:คีย์</code></td></tr>
-   <tr><td>Cloudflare <span class="tag new">ใหม่</span></td><td><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">cloudflare.com</a></td><td>ฟังเสียงสำรอง · ฟรีวันละราว 200 นาที · ใส่เป็น <code>cf:ACCOUNTID:TOKEN</code></td></tr>
-   <tr><td>DeepSeek <span class="tag new">ใหม่</span></td><td><a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a></td><td>แปลราคาถูกมาก · ไม่ฟรี จ่ายตามที่ใช้ · ใส่เป็น <code>deepseek:คีย์</code></td></tr>
-  </tbody></table></div>
-  <p class="gnote">ใส่คีย์แค่ครั้งเดียวหลังติดตั้ง ใส่กี่ตัวก็ได้ ไม่ต้องเรียงลำดับ แอปใช้ตัวฟรีก่อน ตัวเสียเงินท้ายสุด และสลับเองเมื่อตัวไหนเต็ม · ต้องมี Groq หรือ Cloudflare อย่างน้อย 1 ตัวสำหรับถอดเสียง · Typhoon เก็บข้อมูลที่ส่งไปเพื่อพัฒนาโมเดล ไม่ควรใช้กับคลิปส่วนตัว</p></div>
-
- <div class="panel" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
-  <div class="tcard"><table class="tbl">
-   <thead><tr><th>ดูอะไร</th><th>เสียเท่าไร</th><th>ถ้าใช้ฟรีได้ประมาณ</th></tr></thead><tbody>
-    <tr><td>🎵 เพลง (เนื้อเพลงแปลไทย)</td><td data-l="เสียเท่าไร">~$0.005 <span class="baht">(฿0.2)</span> ต่อเพลง</td><td data-l="ฟรีได้">หลายร้อยเพลงต่อวัน</td></tr>
-    <tr><td>📡 ไลฟ์ / คลิปต่างชาติ (ฟังเสียง)</td><td data-l="เสียเท่าไร">~$0.19 <span class="baht">(฿6)</span> ต่อชั่วโมง</td><td data-l="ฟรีได้">30–80 นาทีต่อวัน</td></tr>
-    <tr><td>🎬 ซีรีแนวตั้ง (อ่านซับจากภาพ · แอนดรอยด์)</td><td data-l="เสียเท่าไร">~$0.62 <span class="baht">(฿21)</span> ต่อชั่วโมง</td><td data-l="ฟรีได้">ราว 12 นาทีต่อวัน*</td></tr>
-   </tbody></table></div>
-  <p class="gnote">ซีรีแนวตั้งแพงสุดเพราะแอปส่งภาพหน้าจอให้ AI อ่านทุก 3 วินาที (ราว 20 ภาพต่อนาที) · ปิดโหมด "อ่านซับจากภาพ" ถ้าซีรีมีเสียงพูดอยู่แล้ว ใช้ฟังเสียงแทนจะถูกกว่า</p>
-
-  <h3 style="margin:22px 0 10px;font-size:1.15rem">ดูคลิปด้วยการฟังเสียง: เลือกค่ายแล้วเสียเท่าไร</h3>
-  <div class="tcard"><table class="tbl">
-   <thead><tr><th>แบบที่ใช้</th><th>ดูวิดีโอ 1 ชั่วโมง</th><th>เติม $5 <span class="baht">(฿165)</span> ดูได้ประมาณ</th></tr></thead><tbody>
-    <tr><td>Groq ทั้งสาย <span class="tag rec">แนะนำ</span></td><td data-l="ต่อ 1 ชม.">~$0.19 <span class="baht">(฿6)</span></td><td data-l="เติม $5 ดูได้">~27 ชั่วโมง</td></tr>
-    <tr><td>Groq ฟัง + Gemini แปล</td><td data-l="ต่อ 1 ชม.">~$0.17 <span class="baht">(฿5)</span></td><td data-l="เติม $5 ดูได้">~30 ชั่วโมง</td></tr>
-    <tr><td>ปิดโหมด "จำบริบท" (ถูกสุด)</td><td data-l="ต่อ 1 ชม.">~$0.11 <span class="baht">(฿4)</span></td><td data-l="เติม $5 ดูได้">~44 ชั่วโมง</td></tr>
-    <tr><td>Groq ฟัง + DeepSeek แปล <span class="tag new">ใหม่</span></td><td data-l="ต่อ 1 ชม.">~$0.14 <span class="baht">(฿5)</span></td><td data-l="เติม $5 ดูได้">~35 ชั่วโมง</td></tr>
-    <tr><td>ฟรีทั้งสาย: Groq ฟัง + Typhoon แปล <span class="tag new">ใหม่</span></td><td data-l="ต่อ 1 ชม.">ฟรี</td><td data-l="ได้ประมาณ">ราว 200 นาทีต่อวัน*</td></tr>
-   </tbody></table></div>
-  <p class="gnote">🎛️ <b>เลือกสูตรเองได้</b> ในหน้าตั้งค่าของแอป ช่อง "สูตร (ใครฟัง ใครแปล)" เลือกให้ตรงกับแถวในตารางนี้ได้เลย ตัวที่เลือกจะทำงานก่อน ตัวอื่นที่ใส่คีย์ไว้เป็นสำรองเมื่อพัง · ถ้าไม่เลือก แอปใช้ "อัตโนมัติ" (ฟรีก่อน เสียเงินทีหลัง)</p>
-  <p class="gnote">ตัวอย่าง: ดูวันละ 1 ชั่วโมงทั้งเดือน แบบ Groq ทั้งสาย ≈ ฿190 ต่อเดือน · ตัวเลขทั้งหมดเป็นค่าประมาณ ($1 ≈ ฿33) · ช่วงที่ไม่มีคนพูดไม่เสียเงิน · ถ้าโควตาฟรีหมดจะขึ้น 429 รอสักพักหรือใส่คีย์เพิ่มได้<br>* เป็นการคาดการณ์: ซีรีแนวตั้งคิดจากโควตาฟรีของ Gemini ที่ผมยังยืนยันของรุ่นปัจจุบันไม่ได้ · Typhoon ต้องไม่มีเพดานต่อวันจริงตามที่ประกาศ · ป้าย "ใหม่" คือค่ายที่เพิ่งเพิ่มเข้าแอป ยังไม่เคยทดสอบกับบริการจริง</p>
- </div>
-</section>
-
-<footer>SubThai · ซับอาจช้ากว่าเสียงจริงเล็กน้อย และบางแอปห้ามจับเสียงหรือภาพหน้าจอ</footer>
-</div>
+<script src="subthai-core.js"></script>
+<script src="mascot-engine.js"></script>
 <script>
-// ติดตั้งเว็บแอป (PWA): ใช้หน้าต่างติดตั้งของเบราว์เซอร์ ถ้าไม่มีให้บอกวิธีแทน
-(function(){var dip=null,btn=document.getElementById('pwa'),hint=document.getElementById('pwahint');
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;});
- window.addEventListener('appinstalled',function(){btn.textContent='ติดตั้งแล้ว ✓';hint.textContent='';});
- btn.addEventListener('click',function(){
-  if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;});return;}
-  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  hint.innerHTML=ios?'iPhone: ดูวิธีด้านล่าง (ปุ่มแชร์ → เพิ่มลงหน้าจอโฮม)':'เบราว์เซอร์นี้ไม่มีหน้าต่างติดตั้ง (หรือติดตั้งไว้แล้ว) ใช้เมนู ⋮ → "ติดตั้งแอป/เพิ่มลงหน้าจอหลัก" หรือ <a href="app.html">เปิดเว็บแอปเลย</a>';
- });
- if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
-})();
+const C = SubThaiCore, $ = id => document.getElementById(id), LS = localStorage;
+const status = t => { $('status').textContent = t; $('hstatus').textContent = t; };
+const jget = (k, d) => { try { return JSON.parse(LS.getItem(k)) ?? d; } catch (e) { return d; } };
+let lines = [], offset = 0, player, playerReady = false, showOrg = true, splits = [2, 1, 3], si = 0, run = 0, ctl = null, isLrc = false;
 
-// disable download buttons whose file is not uploaded yet
-document.querySelectorAll('[data-file]').forEach(a=>{
-  fetch(a.dataset.file,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{
-    a.classList.add('off');a.removeAttribute('download');a.insertAdjacentHTML('beforeend',' <small>(ยังไม่พร้อม)</small>');
+// ===== น้องมาสคอต (LivingMascot จาก MangaThai: สติกเกอร์ 8 ท่า + ขยับ + กล่องคำพูด) =====
+let pet = null, petSync = 0, bubbleTimer = 0, working = 0, holdUntil = 0;
+const mascotDefault = () => (window.innerWidth < 800 ? 84 : 110);
+const PET_TALK = [
+  'วางลิงก์เพลงมาได้เลยนะ~', 'น้องแปลเนื้อเพลงให้เองนะ ✦', 'ไม่เจอเนื้อเพลง? ใช้ไฟล์ซับแทนได้นะ',
+  'ใส่คีย์สำรองไว้หลายอัน โควต้าจะได้ไม่หมดกลางทาง', 'กด ⬇ SRT เก็บซับไว้ดูทีหลังได้นะ', 'ซับเร็วไปหรือช้าไป? ปรับ ±0.5s ได้นะ'
+];
+function initMascot() {
+  const root = $('mascot');
+  if (pet) { pet.destroy(); pet = null; }
+  if (LS.getItem('subthai_mascot') === '0' || typeof LivingMascot === 'undefined') { root.classList.add('hidden'); return; }
+  root.classList.remove('hidden');
+  root.style.setProperty('--mw', (LS.getItem('subthai_msize') || mascotDefault()) + 'px');
+  pet = new LivingMascot(root, { assetBase: './mascot/' });
+  mSync();
+}
+function mSync() {
+  if (!pet || Date.now() < holdUntil) return;
+  pet.setState(working > 0 ? 'thinking' : (!$('v-player').hidden || !$('v-guide').hidden ? 'reading' : 'idle'));
+}
+function mReact(state, ms) { if (!pet) return; ms = ms || 2000; holdUntil = Date.now() + ms; pet.setState(state); clearTimeout(petSync); petSync = setTimeout(() => { holdUntil = 0; mSync(); }, ms + 30); }
+function say(text, ms) {
+  if (!pet) return;
+  const b = $('bubble'); b.textContent = text; b.classList.remove('hidden');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => b.classList.add('hidden'), ms || 3200);
+}
+(function petClicks() {
+  let down = null, clicks = []; const root = $('mascot');
+  root.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  root.addEventListener('click', e => {
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
+    const now = Date.now(); clicks = clicks.filter(t => now - t < 3000); clicks.push(now);
+    if (clicks.length >= 5) { clicks = []; say('ว้าย~ แตะรัวๆ น้องเวียนหัวแล้วนะ!'); mReact('dizzy', 2200); return; }
+    say(PET_TALK[Math.floor(Math.random() * PET_TALK.length)]);
+    mReact(LivingMascot.CLICK[Math.floor(Math.random() * LivingMascot.CLICK.length)], 1900);
   });
-});
-
-// แท็บในคู่มือ
-(function(){var tabs=document.querySelectorAll('.tab');
- tabs.forEach(function(t){t.addEventListener('click',function(){
-  tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});});});
- if(location.hash==='#keys'){location.hash='#guide';}
 })();
-</script>
-</body></html>
+
+// ===== มุมมอง (หน้าหลัก / เพลงที่เก็บไว้ / กำลังเล่น) =====
+function showView(v) {
+  ['home', 'lib', 'player', 'guide', 'dl'].forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.body.dataset.view = v; mSync();
+  document.querySelectorAll('.nv[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'lib') renderLib();
+  if (v === 'player') $('navPlay').hidden = false;
+  if (v === 'guide' || v === 'dl') { $('v-' + v).scrollIntoView({ behavior: 'instant', block: 'start' }); const m = document.querySelector('main'); if (m) m.scrollTop = 0; }
+  if (viewReady && v === 'guide') { mReact('reading', 2600); say('คู่มืออยู่นี่ สมัครคีย์ฟรีได้เลยนะ'); }
+  if (viewReady && v === 'dl') { mReact('cheer', 2600); say('ดาวน์โหลดได้เลย เลือกที่ชอบ ✦'); }
+}
+var viewReady = false;
+document.querySelectorAll('.nv[data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
+$('back').onclick = () => showView('home');
+document.querySelectorAll('.tb').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x === b));
+  ['t-link', 't-file'].forEach(id => { $(id).hidden = id !== b.dataset.t; });
+});
+document.querySelectorAll('.keyb').forEach(b => b.onclick = () => $('cfg').click());
+const renderKeyCount = () => document.querySelectorAll('.keyn').forEach(e => { e.textContent = ai.keys.length; });
+$('url').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
+
+// เพลงที่แปลเสร็จแล้ว เก็บชื่อไว้ในเครื่อง (ซับเก็บที่ sub2:<id>)
+const hist = () => jget('subthai_hist', []).filter(h => LS.getItem('sub2:' + h.id));
+function addHist(id, url, title) {
+  const h = jget('subthai_hist', []).filter(x => x.id !== id);
+  h.unshift({ id, url, title: title || id, t: Date.now() });
+  try { LS.setItem('subthai_hist', JSON.stringify(h.slice(0, 40))); } catch (e) {}
+}
+function renderLib() {
+  const box = $('libList'); box.textContent = '';
+  const list = hist();
+  if (!list.length) { const d = document.createElement('div'); d.className = 'empty'; d.textContent = 'ยังไม่มีเพลงที่เก็บไว้ แปลเพลงจากหน้าหลักแล้วจะมาอยู่ที่นี่'; box.append(d); return; }
+  list.forEach(h => {
+    const d = document.createElement('div'); d.className = 'song';
+    const im = document.createElement('img'); im.src = 'https://img.youtube.com/vi/' + h.id + '/mqdefault.jpg'; im.alt = ''; im.onerror = () => { im.style.visibility = 'hidden'; };
+    const t = document.createElement('span'); t.textContent = h.title;
+    const x = document.createElement('button'); x.textContent = '✕'; x.title = 'ลบออกจากรายการ';
+    x.onclick = ev => { ev.stopPropagation(); LS.removeItem('sub2:' + h.id); LS.setItem('subthai_hist', JSON.stringify(jget('subthai_hist', []).filter(y => y.id !== h.id))); renderLib(); };
+    d.onclick = () => { $('url').value = h.url || ('https://www.youtube.com/watch?v=' + h.id); $('go').click(); };
+    d.append(im, t, x); box.append(d);
+  });
+}
+
+// ===== สำรอง/นำเข้า (ไม่รวมคีย์ AI เพื่อความปลอดภัย) =====
+$('bk').onclick = () => {
+  const subs = {}; hist().forEach(h => { const v = LS.getItem('sub2:' + h.id); if (v) subs[h.id] = v; });
+  const data = { app: 'SubThai', v: 1, at: new Date().toISOString(), hist: hist(), subs, gloss: LS.getItem('subthai_gloss') || '', style: LS.getItem('subthai_style') || 'sub' };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+  a.download = 'subthai-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  mReact('success', 2200); say('สำรองข้อมูลแล้ว ✦ (คีย์ AI ไม่รวมไว้ให้นะ)');
+};
+$('rs').onclick = () => $('rsIn').click();
+$('rsIn').onchange = async () => {
+  const f = $('rsIn').files[0]; $('rsIn').value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d || d.app !== 'SubThai' || !Array.isArray(d.hist) || typeof d.subs !== 'object') throw new Error('ไม่ใช่ไฟล์สำรองของ SubThai');
+    let n = 0; const cur = jget('subthai_hist', []), have = new Set(cur.map(h => h.id));
+    d.hist.forEach(h => { if (h && /^[\w-]{6,20}$/.test(h.id) && typeof d.subs[h.id] === 'string' && Array.isArray(JSON.parse(d.subs[h.id]))) { LS.setItem('sub2:' + h.id, d.subs[h.id]); if (!have.has(h.id)) { cur.push({ id: h.id, url: /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(h.url || '') ? h.url : undefined, title: String(h.title || h.id).slice(0, 200) }); have.add(h.id); } n++; } });
+    LS.setItem('subthai_hist', JSON.stringify(cur));
+    if (d.gloss && !LS.getItem('subthai_gloss')) { LS.setItem('subthai_gloss', String(d.gloss).slice(0, 20000)); tr.glossary = parseGloss(LS.getItem('subthai_gloss')); }
+    renderLib(); mReact('success', 2400); say('นำเข้าแล้ว ' + n + ' เพลง ✦');
+  } catch (e) { mReact('error', 2600); say('นำเข้าไม่ได้: ' + (e.message || e)); }
+};
+
+// ===== keys / AI =====
+function loadKeys() {
+  let k = jget('subthai_keys', null);
+  if (!k) k = ['gem', 'groq', 'or'].map(x => LS.getItem('key_' + x) || '').filter(Boolean); // ย้ายจากเวอร์ชันเก่า
+  return k;
+}
+const ai = new C.AiChain({ keys: loadKeys(), autoFallback: LS.getItem('subthai_fb') !== '0', recipe: LS.getItem('subthai_recipe') || 'auto', onStatus: status });
+// สูตร: เติมตัวเลือกจากแกนกลาง เว็บแอปใช้ส่วน "แปล" ของสูตร (เพลง/ซับไม่ต้องถอดเสียง)
+Object.keys(C.RECIPES).forEach(id => { const o = document.createElement('option'); o.value = id; o.textContent = C.RECIPES[id].label; $('recipe').append(o); });
+function recipeHint() { const r = C.RECIPES[$('recipe').value] || C.RECIPES.auto; $('recipehint').textContent = r.chat ? 'แปลด้วย ' + C.labelOf(r.chat) + ' ก่อน ตัวอื่นเป็นสำรอง' : 'แปล: Typhoon → Gemini → Groq → OpenRouter → DeepSeek'; }
+$('recipe').onchange = recipeHint;
+const tr = new C.Translator(ai, { contextSize: 0, glossary: parseGloss(LS.getItem('subthai_gloss') || ''), style: LS.getItem('subthai_style') || 'sub' });
+Object.keys(C.STYLES).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = C.STYLES[k].label; $('style').append(o); });
+function parseGloss(t) { const g = {}; t.split('\n').forEach(l => { const i = l.indexOf('='); if (i > 0) { const a = l.slice(0, i).trim(), b = l.slice(i + 1).trim(); if (a && b) g[a] = b; } }); return g; }
+
+$('cfg').onclick = () => {
+  $('keys').value = ai.keys.join('\n'); $('fb').checked = ai.autoFallback; $('vMascot').checked = LS.getItem('subthai_mascot') !== '0'; $('vMsize').value = LS.getItem('subthai_msize') || String(mascotDefault()); $('style').value = tr.style; $('recipe').value = ai.recipe; recipeHint(); $('gloss').value = LS.getItem('subthai_gloss') || '';
+  $('keyinfo').textContent = ''; $('dlg').showModal();
+};
+$('close').onclick = () => $('dlg').close();
+$('save').onclick = () => {
+  const list = $('keys').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const v = C.validateKeys(list, $('recipe').value);
+  if (v.unknown.length) { $('keyinfo').textContent = v.errors.filter(e => e.startsWith('มี ')).join(' '); return; }
+  LS.setItem('subthai_keys', JSON.stringify(list));
+  ['gem', 'groq', 'or'].forEach(x => LS.removeItem('key_' + x));
+  LS.setItem('subthai_fb', $('fb').checked ? '1' : '0');
+  LS.setItem('subthai_style', $('style').value); tr.setStyle($('style').value);
+  LS.setItem('subthai_mascot', $('vMascot').checked ? '1' : '0'); LS.setItem('subthai_msize', $('vMsize').value); initMascot();
+  LS.setItem('subthai_recipe', $('recipe').value); ai.recipe = $('recipe').value;
+  const rc = C.RECIPES[ai.recipe], missChat = rc && rc.chat && !list.some(k => C.providerOf(k) === rc.chat) ? rc.chat : '';
+  LS.setItem('subthai_gloss', $('gloss').value);
+  ai.setKeys(list); ai.autoFallback = $('fb').checked; tr.glossary = parseGloss($('gloss').value);
+  renderKeyCount(); $('dlg').close(); status('บันทึกแล้ว (' + list.length + ' คีย์)' + (missChat ? ' · สูตรนี้ต้องมีคีย์ ' + C.labelOf(missChat) + ' ตอนนี้ใช้ตัวสำรองแทน' : ''));
+};
+
+renderKeyCount();
+initMascot();
+setTimeout(() => { const k = 'hello:' + new Date().toDateString(); if (!LS.getItem(k)) { LS.setItem(k, '1'); mReact('wave', 2200); say('ยินดีต้อนรับกลับมานะ ✦'); } }, 900);
+// ครั้งแรกที่เปิด (ยังไม่มีคีย์) เปิดหน้าตั้งค่าให้เลย ใส่ครั้งเดียวแล้วเก็บในเบราว์เซอร์ถาวร
+if (!ai.keys.length) setTimeout(() => $('cfg').click(), 400);
+
+// ===== layout / tools =====
+$('split').onclick = () => { si = (si + 1) % 3; document.documentElement.style.setProperty('--v', splits[si]); $('split').textContent = 'สัดส่วน: ' + ['2/3', '1/2', '3/4'][si]; };
+$('orgBtn').onclick = () => { showOrg = !showOrg; $('orgBtn').textContent = 'ต้นฉบับ: ' + (showOrg ? 'เปิด' : 'ปิด'); };
+$('m').onclick = () => { offset -= .5; $('off').textContent = offset.toFixed(1) + 's'; };
+$('p').onclick = () => { offset += .5; $('off').textContent = offset.toFixed(1) + 's'; };
+
+// ===== YouTube player =====
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+window.onYouTubeIframeAPIReady = () => { player = new YT.Player('player', { playerVars: { playsinline: 1 }, events: { onReady: () => { playerReady = true; } } }); };
+const vidId = u => (u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ===== lyrics (LRCLIB, free, no key) =====
+let lastTitle = '';
+async function findLyrics(url, duration) {
+  let meta; lastTitle = '';
+  try { meta = await (await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url))).json(); } catch (e) { return null; }
+  lastTitle = meta.title || '';
+  const r = await C.findLyrics(fetch.bind(globalThis), { title: meta.title, author: meta.author_name, duration });
+  return r && r.cues ? r.cues : null;
+}
+
+// ===== translate cues (progress + partial results) =====
+async function translateCues(cues, my) {
+  const out = await tr.batch(cues.map(c => c.o), {
+    size: 40, signal: ctl && ctl.signal,
+    onProgress: (done, total, partial) => {
+      if (my !== run) return;
+      partial.forEach((x, i) => { if (x) cues[i].th = x; });
+      status(`กำลังแปล ${done}/${total}`);
+    },
+  });
+  if (my !== run) return false;
+  out.forEach((x, i) => { if (x) cues[i].th = x; });
+  const bad = out.filter(x => x == null).length;
+  status(bad ? `แปลเสร็จ แต่ ${bad} บรรทัดแปลไม่ได้ (แสดงต้นฉบับแทน) ตรวจคีย์ที่เมนู "ตั้งค่า AI"` : 'แปลเสร็จแล้ว');
+  if (bad) { mReact('error', 2600); say('แปลได้ไม่ครบนะ ตรวจคีย์ AI หน่อย'); } else { mReact(Math.random() < .5 ? 'success' : 'cheer', 2600); say('แปลเสร็จแล้ว! ✦'); }
+  return !bad;
+}
+
+// ===== main: YouTube link =====
+$('go').onclick = async () => {
+  const url = $('url').value.trim(), id = vidId(url);
+  if (!id) { mReact('surprise', 1800); say('ลิงก์ไม่ถูกต้องนะ'); return status('ลิงก์ไม่ถูกต้อง'); }
+  if (!playerReady) return status('ตัวเล่น YouTube ยังโหลดไม่เสร็จ ลองอีกครั้งในอึดใจ');
+  if (!ai.keys.length) { status('ใส่คีย์ AI ที่เมนู "ตั้งค่า AI" ก่อน'); mReact('idea', 2200); say('ใส่คีย์ AI ก่อนนะ'); $('cfg').click(); return; }
+  if (ctl) ctl.abort(); ctl = new AbortController();
+  const my = ++run;
+  showView('player'); working++; mSync(); say('กำลังหาเนื้อเพลง…');
+  player.loadVideoById(id); lines = []; isLrc = true;
+  try {
+    const ck = 'sub2:' + id;
+    const cached = jget(ck, null);
+    if (cached) { lines = cached; addHist(id, url, (hist().find(h => h.id === id) || {}).title); mReact('happy', 2200); say('มีซับเก็บไว้ให้แล้ว เปิดเลยนะ ✦'); return status('โหลดซับที่เก็บไว้แล้ว'); }
+    status('กำลังหาเนื้อเพลง…');
+    await sleep(1200); // รอให้ตัวเล่นรู้ความยาววิดีโอ
+    const cues = await findLyrics(url, player.getDuration ? player.getDuration() : 0);
+    if (my !== run) return;
+    if (!cues || !cues.length) { mReact('sad', 2800); say('ไม่เจอเนื้อเพลงเลย ลองไฟล์ซับแทนนะ'); return status('ไม่พบเนื้อเพลงที่มีเวลา ลองปุ่ม 📄 ไฟล์ซับ ด้านล่าง (หรือแท็บ "จากไฟล์ซับ" ในหน้าหลัก) แทน'); }
+    lines = cues;
+    const complete = await translateCues(cues, my);
+    if (complete) { try { LS.setItem(ck, JSON.stringify(cues)); addHist(id, url, lastTitle); } catch (e) { /* โควต้า localStorage เต็ม ไม่เป็นไร */ } }
+  } catch (e) { if (my === run) { status('ผิดพลาด: ' + (e.message || e)); mReact(Math.random() < .5 ? 'error' : 'cry', 2600); say('มีอะไรผิดพลาด ดูข้อความด้านบนนะ'); } }
+  finally { working--; mSync(); }
+};
+
+// ===== main: subtitle file =====
+$('file').onclick = () => $('fileIn').click();
+$('file2').onclick = () => $('fileIn').click();
+$('fileIn').onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  if (!ai.keys.length) { status('ใส่คีย์ AI ที่เมนู "ตั้งค่า AI" ก่อน'); $('cfg').click(); return; }
+  if (ctl) ctl.abort(); ctl = new AbortController();
+  const my = ++run;
+  try {
+    const txt = await f.text();
+    const cues = /\.lrc$/i.test(f.name) ? C.parseLrc(txt) : C.parseSubtitles(txt);
+    if (!cues.length) return status('อ่านไฟล์ซับไม่ได้ (รองรับ .srt .vtt .lrc)');
+    const vid = vidId($('url2').value.trim());
+    if (vid && playerReady && player.loadVideoById) player.loadVideoById(vid);
+    isLrc = false; lines = cues; showView('player'); working++; mSync(); say('อ่านได้ ' + cues.length + ' บรรทัด กำลังแปลนะ');
+    status(`อ่านได้ ${cues.length} บรรทัด กำลังแปล…`);
+    try { await translateCues(cues, my); } finally { working--; mSync(); }
+  } catch (e) { if (my === run) { status('ผิดพลาด: ' + (e.message || e)); mReact(Math.random() < .5 ? 'error' : 'cry', 2600); say('มีอะไรผิดพลาด ดูข้อความด้านบนนะ'); } }
+};
+
+// ===== export =====
+$('dl').onclick = () => {
+  if (!lines.length) return status('ยังไม่มีซับให้ดาวน์โหลด');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + C.toSrt(lines, { bilingual: showOrg })], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'subthai.th.srt'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
+// ===== render loop =====
+setInterval(() => {
+  if (!player || !player.getCurrentTime || !lines.length) return;
+  const c = player.getCurrentTime() - offset;
+  let lo = 0, hi = lines.length - 1, i = -1;                     // หาบรรทัดล่าสุดที่เริ่มแล้ว (binary search)
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (lines[mid].start <= c) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+  const live = i >= 0 && c <= lines[i].end + 0.3;
+  const g = k => lines[k] || { o: '', th: '' }, q = $('subs').children;
+  q[0].textContent = i > 0 ? (g(i - 1).th || g(i - 1).o) : '';
+  q[1].textContent = live ? (g(i).th || g(i).o) : (isLrc && i < 0 ? '♪' : '');
+  q[2].textContent = showOrg && live ? g(i).o : '';
+  q[3].textContent = g(i + 1).th || '';
+}, 200);
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// ===== หน้าคู่มือ / ดาวน์โหลด (อยู่ในแอป ไม่เด้งไปหน้าอื่น) =====
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showView(a.dataset.go); }));
+$('gKeys').onclick = () => $('cfg').click();
+(function () { const tabs = document.querySelectorAll('#v-guide .tab');
+  tabs.forEach(t => t.addEventListener('click', () => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); $(x.getAttribute('aria-controls')).hidden = !on; }))); })();
+(function () { // ติดตั้งเว็บแอป (PWA): ใช้หน้าต่างติดตั้งของเบราว์เซอร์ ถ้าไม่มีให้บอกวิธีแทน
+  let dip = null; const btn = $('pwa'), hint = $('pwahint');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dip = e; });
+  window.addEventListener('appinstalled', () => { btn.textContent = 'ติดตั้งแล้ว ✓'; hint.textContent = ''; });
+  btn.addEventListener('click', () => {
+    if (dip) { dip.prompt(); dip.userChoice.then(() => { dip = null; }); return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    hint.textContent = ios ? 'iPhone: ดูวิธีด้านล่าง (ปุ่มแชร์ → เพิ่มลงหน้าจอโฮม)' : 'ถ้าไม่เห็นหน้าต่างติดตั้ง ให้เปิดเมนูของเบราว์เซอร์ (⋮) แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงหน้าจอหลัก"';
+  });
+  if (window.matchMedia('(display-mode: standalone)').matches) btn.textContent = 'ติดตั้งแล้ว ✓';
+})();
+document.querySelectorAll('[data-file]').forEach(a => { // ปิดปุ่มถ้ายังไม่มีไฟล์
+  fetch(a.dataset.file, { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => { a.classList.add('off'); a.removeAttribute('download'); a.insertAdjacentHTML('beforeend', ' <small>(ยังไม่พร้อม)</small>'); });
+});
+// ลิงก์เก่า index.html#guide / #dl / #install เปิดหน้าที่ตรงกัน
+(function () { const h = location.hash.replace('#', ''); const m = { guide: 'guide', keys: 'guide', dl: 'dl', install: 'dl', lib: 'lib' }[h]; if (m) showView(m); viewReady = true; })();
+</script></body></html>

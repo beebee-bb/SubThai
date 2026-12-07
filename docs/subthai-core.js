@@ -338,6 +338,14 @@
     } catch (e) { return null; }
   }
 
+  /** สไตล์การแปล: ข้อความที่ต่อท้าย prompt (ค่าเริ่มต้น 'sub' = เหมือนเดิม ไม่เพิ่มอะไร) */
+  const STYLES = {
+    sub: { label: 'ซับหนังทั่วไป', hint: '' },
+    formal: { label: 'ทางการ สุภาพ', hint: 'ใช้ภาษาทางการ สุภาพ ใช้สรรพนามกลางๆ เช่น ฉัน/คุณ และลงท้ายด้วยคำสุภาพเมื่อเหมาะสม' },
+    casual: { label: 'ภาษาพูด เป็นกันเอง', hint: 'ใช้ภาษาพูดของคนไทยในชีวิตประจำวัน เป็นกันเอง กระชับ ไม่แข็งเป็นภาษาเขียน' },
+    meaning: { label: 'เอาใจความ (เนื้อเพลง)', hint: 'เน้นถ่ายทอดความหมายและอารมณ์ ไม่ต้องแปลตรงตัวทีละคำ ใช้ภาษาที่ฟังเป็นเนื้อเพลงไทยลื่นๆ' },
+  };
+
   class Translator {
     constructor(ai, o) {
       o = o || {};
@@ -345,11 +353,14 @@
       this.contextSize = o.contextSize == null ? 4 : o.contextSize;
       this.cacheSize = o.cacheSize || 200;
       this.glossary = o.glossary || {}; // {"Sakura":"ซากุระ"} ให้ชื่อตัวละครคงที่
+      this.style = STYLES[o.style] ? o.style : 'sub';
       this.cache = new Map();
       this.ctx = [];
     }
     reset() { this.ctx = []; this.cache.clear(); }
 
+    setStyle(k) { this.style = STYLES[k] ? k : 'sub'; }
+    _styleText() { const h = STYLES[this.style].hint; return h ? '\nสไตล์การแปล: ' + h : ''; }
     _glossaryText() {
       const e = Object.entries(this.glossary);
       return e.length ? '\nใช้คำแปลชื่อ/คำเฉพาะตามนี้เสมอ: ' + e.map(([a, b]) => a + ' = ' + b).join(', ') : '';
@@ -364,7 +375,7 @@
       if (!useCtx && this.cache.has(text)) return this.cache.get(text);
       const ctxTxt = useCtx && this.ctx.length ? '\nบริบทก่อนหน้า (ห้ามแปลซ้ำ): ' + this.ctx.join(' | ') : '';
       const p = 'แปลประโยคต่อไปนี้เป็นภาษาไทยแบบซับไตเติ้ลหนัง กระชับ เป็นธรรมชาติ รักษาชื่อและสรรพนามให้ตรงกับบริบท ตอบเฉพาะคำแปล ไม่ต้องอธิบาย' +
-        this._glossaryText() + ctxTxt + '\nประโยค: ' + text;
+        this._glossaryText() + this._styleText() + ctxTxt + '\nประโยค: ' + text;
       const out = cleanTranslation(await this.ai.ask(p, { validate: s => cleanTranslation(s).length > 0 }));
       if (useCtx) { this.ctx.push(text + ' => ' + out); while (this.ctx.length > this.contextSize) this.ctx.shift(); }
       else { this.cache.set(text, out); if (this.cache.size > this.cacheSize) this.cache.delete(this.cache.keys().next().value); }
@@ -380,7 +391,7 @@
       const self = this;
       async function run(from, to) {
         const part = arr.slice(from, to);
-        const p = 'แปลเนื้อเพลง/บทพูดต่อไปนี้เป็นภาษาไทยให้เป็นธรรมชาติ ได้ใจความ เหมือนซับไตเติ้ลหนัง' + self._glossaryText() +
+        const p = 'แปลเนื้อเพลง/บทพูดต่อไปนี้เป็นภาษาไทยให้เป็นธรรมชาติ ได้ใจความ เหมือนซับไตเติ้ลหนัง' + self._glossaryText() + self._styleText() +
           ' ตอบกลับเป็น JSON array ของสตริงเท่านั้น จำนวน ' + part.length + ' รายการเท่ากับต้นฉบับ ห้ามมีข้อความอื่น\n' + JSON.stringify(part);
         try {
           const txt = await self.ai.ask(p, { validate: s => { const a = parseJsonArray(s); return !!a && a.length === part.length; } });
@@ -593,6 +604,6 @@
   return {
     MODELS, URLS, RECIPES, recipeOrder, providerOf, parseKey, labelOf, validateKeys, HttpError, InvalidResponse, isRetryable,
     AiChain, filterTranscript, Translator, isMostlyThai, cleanTranslation, parseJsonArray,
-    parseSubtitles, parseLrc, cleanTitle, guessTrack, findLyrics, parseGlossary, toSrt, toVtt, fmtTime, Segmenter, encodeWav,
+    parseSubtitles, parseLrc, cleanTitle, guessTrack, findLyrics, parseGlossary, STYLES, toSrt, toVtt, fmtTime, Segmenter, encodeWav,
   };
 });

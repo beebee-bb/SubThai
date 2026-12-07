@@ -1,10 +1,11 @@
 const C = SubThaiCore, $ = id => document.getElementById(id);
-const SETTINGS = ['language', 'mode', 'h', 'glossary', 'recipe'];
+const SETTINGS = ['language', 'mode', 'h', 'glossary', 'recipe', 'style'];
 const CHECKS = ['dual', 'context', 'fallback'];
-const DEFAULTS = { recipe: 'auto', language: 'auto', mode: 'both', h: '35', glossary: '', dual: true, context: true, fallback: true };
+const DEFAULTS = { style: 'sub', recipe: 'auto', language: 'auto', mode: 'both', h: '35', glossary: '', dual: true, context: true, fallback: true };
 let keys = ['', '', ''], shown = new Set();
 
 // สูตร: เติมตัวเลือกจากแกนกลาง (แหล่งเดียว) และอธิบายว่าสูตรนี้ใครทำอะไร
+Object.keys(C.STYLES).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = C.STYLES[k].label; $('style').append(o); });
 const recipeBox = $('recipe');
 Object.keys(C.RECIPES).forEach(id => { const o = document.createElement('option'); o.value = id; o.textContent = C.RECIPES[id].label; recipeBox.append(o); });
 function recipeHint() {
@@ -45,6 +46,7 @@ async function load() {
   const s = { ...DEFAULTS, ...(local.settings || {}) };
   SETTINGS.forEach(k => { $(k).value = s[k]; });
   if (!C.RECIPES[$('recipe').value]) $('recipe').value = 'auto';
+  if (!C.STYLES[$('style').value]) $('style').value = 'sub';
   recipeHint();
   CHECKS.forEach(k => { $(k).checked = !!s[k]; });
   const saved = local.keys || [];
@@ -97,7 +99,7 @@ $('go').onclick = async () => {
     if (!tab || !/^https?:/.test(tab.url || '')) return msg('เปิดได้เฉพาะแท็บเว็บ (http/https)');
     const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['subthai-core.js', 'content.js'] });
-    const opts = { language: s.language, mode: s.mode, h: s.h, dual: s.dual, context: s.context, recipe: s.recipe, autoFallback: s.fallback, glossary: s.glossary };
+    const opts = { language: s.language, mode: s.mode, h: s.h, dual: s.dual, context: s.context, recipe: s.recipe, autoFallback: s.fallback, glossary: s.glossary, style: s.style };
     await chrome.tabs.sendMessage(tab.id, { type: 'init', opts });
     chrome.runtime.sendMessage({ type: 'start', streamId, tabId: tab.id, keys: list, opts });
     window.close();
@@ -116,7 +118,7 @@ $('lyr').onclick = async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab || !/^https?:/.test(tab.url || '')) return msg('เปิดได้เฉพาะแท็บเว็บ (http/https)');
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['subthai-core.js', 'content.js'] });
-    const opts = { language: s.language, mode: s.mode, h: s.h, dual: s.dual, context: s.context, recipe: s.recipe, autoFallback: s.fallback, glossary: s.glossary };
+    const opts = { language: s.language, mode: s.mode, h: s.h, dual: s.dual, context: s.context, recipe: s.recipe, autoFallback: s.fallback, glossary: s.glossary, style: s.style };
     await chrome.tabs.sendMessage(tab.id, { type: 'init', opts });
     chrome.runtime.sendMessage({ type: 'lyrics', tabId: tab.id, keys: list, opts });
     window.close();

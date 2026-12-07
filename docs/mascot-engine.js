@@ -6,5 +6,11 @@ class LivingMascot {
  react(state,ms=1800){this.setState(state);this.timer=setTimeout(()=>this.setState('idle'),ms)}
  destroy(){clearInterval(this.loop);clearTimeout(this.timer);this.handlers.forEach(f=>f());this.img.remove()}
 }
-LivingMascot.states={idle:[6,['translateY(0) scale(1)','translateY(-3px) scale(1.015)','translateY(0) scale(1)'],2400],happy:[7,['translateY(0)','translateY(-16px) rotate(-4deg)','translateY(0)'],650],thinking:[10,['rotate(-3deg)','rotate(3deg)','rotate(-3deg)'],1800],reading:[11,['translateY(0)','translateY(-2px)','translateY(0)'],3000],sleep:[22,['scale(1)','scale(1.025)','scale(1)'],3600],error:[8,['translateX(-3px)','translateX(3px)','translateX(-3px)'],450],success:[25,['scale(1)','scale(1.1)','scale(1)'],700],loading:[24,['rotate(-5deg)','rotate(5deg)','rotate(-5deg)'],1000]};g.LivingMascot=LivingMascot;
+LivingMascot.states={idle:[6,['translateY(0) scale(1)','translateY(-3px) scale(1.015)','translateY(0) scale(1)'],2400],happy:[7,['translateY(0)','translateY(-16px) rotate(-4deg)','translateY(0)'],650],thinking:[10,['rotate(-3deg)','rotate(3deg)','rotate(-3deg)'],1800],reading:[11,['translateY(0)','translateY(-2px)','translateY(0)'],3000],sleep:[22,['scale(1)','scale(1.025)','scale(1)'],3600],error:[8,['translateX(-3px)','translateX(3px)','translateX(-3px)'],450],success:[25,['scale(1)','scale(1.1)','scale(1)'],700],loading:[24,['rotate(-5deg)','rotate(5deg)','rotate(-5deg)'],1000]};
+// ท่าเพิ่มของ SubThai (จากชุดสติกเกอร์ 40 ตัว)
+(function(S){var bob=['translateY(0)','translateY(-10px) rotate(-3deg)','translateY(0)'],sway=['rotate(-2deg)','rotate(2deg)','rotate(-2deg)'],pop=['scale(1)','scale(1.08)','scale(1)'],shake=['translateX(-4px)','translateX(4px)','translateX(-4px)'];
+S.wave=[1,bob,800];S.shy=[5,sway,1600];S.surprise=[4,['scale(1)','scale(1.12)','scale(1)'],500];S.cheer=[16,bob,700];S.laugh=[26,['translateY(0)','translateY(-6px)','translateY(0)'],420];
+S.idea=[24,pop,900];S.love=[35,sway,1400];S.cry=[39,shake,400];S.sad=[29,['translateY(0)','translateY(2px)','translateY(0)'],2200];S.angry=[15,shake,380];S.dizzy=[38,['rotate(-8deg)','rotate(8deg)','rotate(-8deg)'],500];S.peek=[21,['translateY(0)','translateY(-3px)','translateY(0)'],2600];S.cat=[20,sway,1800];
+LivingMascot.CLICK=['happy','wave','cheer','laugh','shy','idea','love','cat'];})(LivingMascot.states);
+g.LivingMascot=LivingMascot;
 })(window);
