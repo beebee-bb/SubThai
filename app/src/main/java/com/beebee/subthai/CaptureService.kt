@@ -204,7 +204,7 @@ class CaptureService : Service() {
     }
 
     private fun translate(t: String): String {
-        val p = "แปลข้อความต่อไปนี้เป็นภาษาไทยแบบซับไตเติ้ลหนัง เป็นธรรมชาติ ตอบเฉพาะคำแปล ไม่ต้องอธิบาย:\n$t"
+        val p = "แปลข้อความต่อไปนี้เป็นภาษาไทยแบบซับไตเติ้ลหนัง เป็นธรรมชาติ ตอบเฉพาะคำแปล ไม่ต้องอธิบาย:" + Ai.promptExtras() + "\n$t"
         return try { Ai.ask(this,p) } catch(e: Exception) { "(แปลไม่ได้) $t" }
     }
 }

@@ -30,7 +30,11 @@ class MainActivity : Activity() {
     // น้องมาสคอตจาก MangaThai: สติกเกอร์ตามอารมณ์ + กล่องคำพูด (แตะเพื่อให้พูด)
     private val talk = listOf("กด เริ่มแปล แล้วเปิด YouTube ได้เลยนะ ✦", "ใส่คีย์สำรองไว้หลายอัน โควต้าจะได้ไม่หมดกลางทาง", "ซับช้ากว่าเสียงนิดหน่อย เป็นเรื่องปกตินะ", "เป็นเพลง? ใช้ปุ่ม หาเนื้อเพลง จะตรงกว่านะ")
     private val stickers = mapOf("idle" to R.drawable.sticker_06, "happy" to R.drawable.sticker_07, "error" to R.drawable.sticker_08, "thinking" to R.drawable.sticker_10,
-        "reading" to R.drawable.sticker_11, "sleep" to R.drawable.sticker_22, "loading" to R.drawable.sticker_24, "success" to R.drawable.sticker_25)
+        "reading" to R.drawable.sticker_11, "sleep" to R.drawable.sticker_22, "loading" to R.drawable.sticker_24, "success" to R.drawable.sticker_25,
+        "wave" to R.drawable.sticker_01, "shy" to R.drawable.sticker_05, "surprise" to R.drawable.sticker_04, "cheer" to R.drawable.sticker_16, "laugh" to R.drawable.sticker_26,
+        "love" to R.drawable.sticker_35, "cry" to R.drawable.sticker_39, "sad" to R.drawable.sticker_29, "dizzy" to R.drawable.sticker_38, "cat" to R.drawable.sticker_20)
+    private val clickStates = listOf("happy", "wave", "cheer", "laugh", "shy", "love", "cat")
+    private var clicks = mutableListOf<Long>()
     private val hideBubble = Runnable { if (::bubble.isInitialized) bubble.visibility = View.GONE }
     private val backToIdle = Runnable { if (::pet.isInitialized) petState(if (Bus.active) "reading" else "idle") }
     private fun petState(state: String) {
@@ -70,7 +74,10 @@ class MainActivity : Activity() {
         val frame = FrameLayout(this)
         frame.addView(icon, FrameLayout.LayoutParams(-1, -1))
         frame.addView(bub, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END))
-        icon.setOnClickListener { petSay(talk.random(), "happy", 3000) }
+        icon.setOnClickListener {
+            val now = System.currentTimeMillis(); clicks.removeAll { now - it > 3000 }; clicks.add(now)
+            if (clicks.size >= 5) { clicks.clear(); petSay("ว้าย~ แตะรัวๆ น้องเวียนหัวแล้วนะ!", "dizzy", 2500) } else petSay(talk.random(), clickStates.random(), 3000)
+        }
         mascot = frame
         root.addView(frame, LinearLayout.LayoutParams(-1, dp(180)))
         val settings = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
@@ -123,6 +130,27 @@ class MainActivity : Activity() {
                 }
                 override fun onNothingSelected(p: AdapterView<*>?) {}
             }
+        })
+        settings.addView(TextView(this).apply { text = "สไตล์การแปล"; setTextColor(Color.WHITE) })
+        settings.addView(Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, Ai.STYLES.map { it.label })
+            setSelection(Ai.STYLES.indexOfFirst { it.id == Ai.style }.coerceAtLeast(0))
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                    val st = Ai.STYLES[pos]; if (st.id == Ai.style) return
+                    Ai.style = st.id; Ai.save(this@MainActivity)
+                }
+                override fun onNothingSelected(p: AdapterView<*>?) {}
+            }
+        })
+        settings.addView(TextView(this).apply { text = "คำศัพท์เฉพาะ (บรรทัดละ 1 คำ: ต้นฉบับ=คำแปล)"; setTextColor(Color.WHITE) })
+        settings.addView(EditText(this).apply {
+            setText(Ai.glossary); hint = "Sakura=ซากุระ"; setTextColor(Color.WHITE); setHintTextColor(Color.GRAY); minLines = 2; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun afterTextChanged(e: android.text.Editable?) { Ai.glossary = e?.toString() ?: ""; Ai.save(this@MainActivity) }
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            })
         })
         settings.addView(Switch(this).apply { text = "สลับคีย์อัตโนมัติ"; setTextColor(Color.WHITE); isChecked = Ai.autoFallback; setOnCheckedChangeListener { _, v -> Ai.autoFallback = v; Ai.save(this@MainActivity) } })
         settings.addView(TextView(this).apply { text = "ใส่ครั้งเดียว • เก็บในเครื่องนี้ • ใส่กี่ตัวก็ได้ ใช้ตัวฟรีก่อน • ต้องมี Groq (gsk_…) หรือ Cloudflare (cf:ACCOUNTID:TOKEN) • Typhoon ใช้ typhoon:คีย์ • DeepSeek ใช้ deepseek:คีย์"; setTextColor(Color.LTGRAY) })
@@ -209,7 +237,7 @@ class MainActivity : Activity() {
         if (::pet.isInitialized && Bus.status != lastSay) { // น้องพูดตามสถานะ + เปลี่ยนท่า
             lastSay = Bus.status; val t = Bus.status
             val state = when {
-                Regex("ผิดพลาด|ไม่ได้|ไม่พบ|ตรวจคีย์").containsMatchIn(t) -> "error"
+                Regex("ผิดพลาด|ไม่ได้|ไม่พบ|ตรวจคีย์").containsMatchIn(t) -> listOf("error", "cry", "sad").random()
                 Regex("เสร็จ|บันทึก|สำเร็จ").containsMatchIn(t) -> "success"
                 t.startsWith("กำลัง") -> "thinking"
                 else -> null

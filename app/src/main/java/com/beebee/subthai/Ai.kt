@@ -27,6 +27,22 @@ object Ai {
         Recipe("cf", "Cloudflare ฟัง + Typhoon แปล", "cf", "typhoon"),
     )
     @Volatile var recipe = "auto"
+    // สไตล์การแปล + คำศัพท์เฉพาะ (ตรงกับเว็บ/ส่วนขยาย)
+    class Style(val id: String, val label: String, val hint: String)
+    val STYLES = listOf(
+        Style("sub", "ซับหนังทั่วไป", ""),
+        Style("formal", "ทางการ สุภาพ", "ใช้ภาษาทางการ สุภาพ ใช้สรรพนามกลางๆ เช่น ฉัน/คุณ และลงท้ายด้วยคำสุภาพเมื่อเหมาะสม"),
+        Style("casual", "ภาษาพูด เป็นกันเอง", "ใช้ภาษาพูดของคนไทยในชีวิตประจำวัน เป็นกันเอง กระชับ ไม่แข็งเป็นภาษาเขียน"),
+        Style("meaning", "เอาใจความ (เนื้อเพลง)", "เน้นถ่ายทอดความหมายและอารมณ์ ไม่ต้องแปลตรงตัวทีละคำ ใช้ภาษาที่ฟังเป็นเนื้อเพลงไทยลื่นๆ"),
+    )
+    @Volatile var style = "sub"
+    @Volatile var glossary = ""   // บรรทัดละคู่: ต้นฉบับ=คำแปล
+    /** ข้อความต่อท้าย prompt จากสไตล์และคำศัพท์ (ว่างได้) */
+    fun promptExtras(): String {
+        val h = STYLES.firstOrNull { it.id == style }?.hint ?: ""
+        val g = glossary.lines().mapNotNull { l -> val i = l.indexOf('='); if (i > 0) { val a = l.substring(0, i).trim(); val b = l.substring(i + 1).trim(); if (a.isNotEmpty() && b.isNotEmpty()) "$a = $b" else null } else null }
+        return (if (g.isNotEmpty()) "\nใช้คำแปลชื่อ/คำเฉพาะตามนี้เสมอ: " + g.joinToString(", ") else "") + (if (h.isNotEmpty()) "\nสไตล์การแปล: $h" else "")
+    }
     /** ลำดับค่ายตามสูตร: kind = "stt" หรือ "chat" */
     fun order(kind: String, id: String = recipe): Array<String> {
         val base = if (kind == "stt") STT_ORDER else CHAT_ORDER
@@ -51,11 +67,13 @@ object Ai {
         keys = list
         autoFallback = sp.getBoolean("fallback", true)
         recipe = sp.getString("recipe", "auto")!!.let { id -> if (RECIPES.any { it.id == id }) id else "auto" }
+        style = sp.getString("style", "sub")!!.let { id -> if (STYLES.any { it.id == id }) id else "sub" }
+        glossary = sp.getString("glossary", "")!!
     }
 
     fun save(c: Context) {
         c.getSharedPreferences("p", Context.MODE_PRIVATE).edit()
-            .putString("keys", JSONArray(keys).toString()).putBoolean("fallback", autoFallback).putString("recipe", recipe).apply()
+            .putString("keys", JSONArray(keys).toString()).putBoolean("fallback", autoFallback).putString("recipe", recipe).putString("style", style).putString("glossary", glossary).apply()
     }
     // รูปแบบคีย์: gsk_/AIza/sk-or- รู้ค่ายเอง · typhoon:คีย์ · deepseek:คีย์ · cf:ACCOUNTID(32 ตัว):TOKEN
     class ParsedKey(val provider: String, val secret: String, val account: String = "")
