@@ -136,6 +136,9 @@ dialog select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--l
 #v-guide .keys a,#v-dl a{color:var(--pink)}#v-dl a.dlbtn{color:#fff}
 #v-dl .note{color:var(--mut);font-size:.9rem}
 #v-guide .gtools{margin:16px 0 4px}
+#upd{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;background:rgba(22,8,13,.97);border:2px solid var(--pink);border-radius:16px;padding:9px 12px 9px 16px;box-shadow:0 0 18px #ff2d5577,0 6px 20px #000a;max-width:92vw}
+#upd button{padding:6px 14px}
+#relinfo{color:var(--pink);font-size:.9rem;margin:-8px 0 14px;min-height:1em}
 </style></head><body>
 <aside id="side">
  <a class="logo" href="index.html" title="หน้าแรก"><span>Sub</span><b>Thai</b></a>
@@ -240,6 +243,7 @@ dialog select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--l
 <section class="view" id="v-dl" hidden><div class="dlbox">
  <h2>🦇 SubThai · ดาวน์โหลด</h2>
  <p class="sub">ดูคลิป ฟังเพลง ดูไลฟ์ ให้ได้ซับไทยทุกที่ เลือกตามอุปกรณ์ของคุณ</p>
+ <div id="relinfo"></div>
  <div class="dlgrid">
 
   <div class="dlcard">
@@ -280,6 +284,7 @@ dialog select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--l
  <div class="note" style="margin-top:14px">ไม่มีคีย์ AI? ดูวิธีสมัครฟรีและค่าใช้จ่ายที่ <a href="#guide" data-go="guide">คู่มือ</a></div>
 </div></section>
 </main>
+<div id="upd" hidden><span id="updtx">มีเวอร์ชันใหม่ของเว็บแอป</span><button class="go" id="updgo">โหลดใหม่</button><button id="updx" title="ปิด">✕</button></div>
 <div id="mascot" aria-live="polite"><div id="bubble" class="hidden"></div></div>
 
 <dialog id="dlg"><b>ตั้งค่า AI (ฟรีทั้งหมด)</b><br><small>ใส่คีย์ได้หลายตัว บรรทัดละ 1 คีย์ ไม่ต้องเรียงลำดับ แอปใช้ตัวฟรีก่อน ตัวเสียเงินท้ายสุด และสลับเองเมื่อโควต้าหมด รู้ค่ายจากหน้าคีย์ (gsk_ = Groq, AIza = Gemini, sk-or- = OpenRouter) ส่วน Typhoon ใช้ typhoon:คีย์ · DeepSeek ใช้ deepseek:คีย์ · เว็บอาจเรียก Typhoon/DeepSeek ไม่ได้เพราะเบราว์เซอร์บล็อก (CORS) แอปจะข้ามไปตัวถัดไปเอง คีย์เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</small>
@@ -578,9 +583,37 @@ $('gKeys').onclick = () => $('cfg').click();
   });
   if (window.matchMedia('(display-mode: standalone)').matches) btn.textContent = 'ติดตั้งแล้ว ✓';
 })();
+// เว็บอยู่บน GitHub Pages: ปุ่มดาวน์โหลดชี้ไปไฟล์ล่าสุดใน Releases (https://github.com/<ชื่อ>/<repo>/releases/latest/download/<ไฟล์>) ไม่ต้องรู้เลขรุ่น
+(function () {
+  const h = location.hostname, repo = location.pathname.split('/')[1];
+  if (!/\.github\.io$/.test(h) || !repo || /\.html?$/.test(repo)) return;
+  const base = 'https://github.com/' + h.split('.')[0] + '/' + repo + '/releases/latest/download/';
+  $('apk').href = base + 'SubThai.apk'; $('ext').href = base + 'subthai-extension.zip';
+  fetch('https://api.github.com/repos/' + h.split('.')[0] + '/' + repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject()).then(j => { $('relinfo').textContent = 'รุ่นล่าสุดที่ปล่อย: ' + j.tag_name + ' · ' + new Date(j.published_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); }).catch(() => {});
+  $('apk').removeAttribute('data-file'); $('ext').removeAttribute('data-file'); // ไฟล์อยู่ใน Releases ไม่ต้องเช็กโฟลเดอร์เว็บ
+})();
 document.querySelectorAll('[data-file]').forEach(a => { // ปิดปุ่มถ้ายังไม่มีไฟล์
   fetch(a.dataset.file, { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => { a.classList.add('off'); a.removeAttribute('download'); a.insertAdjacentHTML('beforeend', ' <small>(ยังไม่พร้อม)</small>'); });
 });
 // ลิงก์เก่า index.html#guide / #dl / #install เปิดหน้าที่ตรงกัน
 (function () { const h = location.hash.replace('#', ''); const m = { guide: 'guide', keys: 'guide', dl: 'dl', install: 'dl', lib: 'lib' }[h]; if (m) showView(m); viewReady = true; })();
+
+// ===== เช็กเวอร์ชันของเว็บแอป: ถ้าเว็บถูกอัปเดตระหว่างที่เปิดค้างอยู่ จะขึ้นแถบให้โหลดใหม่ =====
+(function () {
+  if (!/^https?:/.test(location.protocol)) return;
+  const url = location.href.split('#')[0].split('?')[0];
+  const stamp = () => fetch(url, { method: 'HEAD', cache: 'no-store' }).then(r => r.headers.get('etag') || r.headers.get('last-modified') || '').catch(() => '');
+  let base = null, shown = false;
+  stamp().then(t => { base = t; });
+  async function check() {
+    if (shown || !base) return;
+    const t = await stamp(); if (!t || t === base) return;
+    shown = true; $('upd').hidden = false; mReact('idea', 2600); say('มีเวอร์ชันใหม่แล้วนะ กดโหลดใหม่ ✦', 5000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  setInterval(check, 10 * 60 * 1000);
+  $('updgo').onclick = () => location.reload();
+  $('updx').onclick = () => { $('upd').hidden = true; };
+})();
 </script></body></html>
