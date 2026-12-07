@@ -1,0 +1,2 @@
+Upload the built file here and name it exactly: SubThai.apk
+(download it from GitHub Actions of the android repo, unzip the artifact, rename app-debug.apk to SubThai.apk)
