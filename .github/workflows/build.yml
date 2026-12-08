@@ -18,11 +18,11 @@ jobs:
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
       - name: รวมไฟล์ดาวน์โหลดเข้าเว็บ
         run: |
           mkdir -p docs/downloads
-          cp app/build/outputs/apk/debug/app-debug.apk docs/downloads/SubThai.apk
+          cp app/build/outputs/apk/release/app-release.apk docs/downloads/SubThai.apk
           rm -rf /tmp/z && mkdir /tmp/z && cp -r extension /tmp/z/subthai-extension
           (cd /tmp/z && zip -qr "$GITHUB_WORKSPACE/docs/downloads/subthai-extension.zip" subthai-extension)
       - uses: actions/upload-artifact@v4
