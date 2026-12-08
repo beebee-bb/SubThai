@@ -109,7 +109,8 @@ class MainActivity : Activity() {
         root.addView(updBtn, 0, LinearLayout.LayoutParams(-1, -2))
         root.addView(frame, LinearLayout.LayoutParams(-1, dp(180)))
         val settings = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
-        root.addView(Button(this).apply { text = "ตั้งค่า API และซับ"; setOnClickListener { settings.visibility = if (settings.visibility == View.VISIBLE) View.GONE else View.VISIBLE } })
+        val settingsBtn = Button(this).apply { text = "ตั้งค่า API และซับ"; setOnClickListener { settings.visibility = if (settings.visibility == View.VISIBLE) View.GONE else View.VISIBLE } }
+        root.addView(settingsBtn)
         val settingsScroll = ScrollView(this).apply { addView(settings) }
         root.addView(settingsScroll, LinearLayout.LayoutParams(-1, dp(0)).apply { height = -2 })
         settingsScroll.layoutParams.height = dp(240)
@@ -117,7 +118,7 @@ class MainActivity : Activity() {
         settingsScroll.visibility = View.GONE
         settings.visibility = View.VISIBLE
         if (Ai.keys.isEmpty()) settingsScroll.visibility = View.VISIBLE // ครั้งแรก: เปิดหน้าใส่คีย์ให้เลย
-        (root.getChildAt(2) as Button).setOnClickListener { settingsScroll.visibility = if (settingsScroll.visibility == View.VISIBLE) View.GONE else View.VISIBLE }
+        settingsBtn.setOnClickListener { settingsScroll.visibility = if (settingsScroll.visibility == View.VISIBLE) View.GONE else View.VISIBLE }
         settings.addView(TextView(this).apply { text = "✦ AI Sanctuary — Multi API Key"; textSize = 19f; setTextColor(Color.parseColor("#FFB5CB")) })
         settings.addView(TextView(this).apply { text = "กรอกคีย์ตามลำดับที่ต้องการใช้"; setTextColor(Color.WHITE) })
         val keyBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; settings.addView(keyBox)
@@ -228,7 +229,7 @@ class MainActivity : Activity() {
         log = TextView(this).apply { setTextColor(Color.parseColor("#ffcc33")); textSize = 18f; setPadding(0, dp(8), 0, dp(8)) }
         sv = ScrollView(this).apply { addView(log) }
         root.addView(sv, LinearLayout.LayoutParams(-1, 0, 1f))
-        skin(root.getChildAt(2)); skin(log)
+        skin(settingsBtn); skin(log)
         setContentView(root)
         adapt()
         Bus.onChange = { runOnUiThread { refresh() } }
