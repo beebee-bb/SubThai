@@ -1,0 +1,45 @@
+name: build
+# push ขึ้นมาแล้วสร้าง APK + แพ็กส่วนขยาย แล้วใส่ไว้ใน docs/downloads/ ให้ปุ่มดาวน์โหลดบนเว็บใช้ได้เอง
+on:
+  push:
+    paths: ['app/**', 'extension/**', 'build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', 'gradle/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      # ใช้ Android SDK ที่ติดมากับเครื่อง GitHub อยู่แล้ว (แบบเดียวกับ MangaThai) ไม่ต้องใช้ setup-android
+      - name: สร้าง APK
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: รวมไฟล์ดาวน์โหลดเข้าเว็บ
+        run: |
+          mkdir -p docs/downloads
+          cp app/build/outputs/apk/debug/app-debug.apk docs/downloads/SubThai.apk
+          rm -rf /tmp/z && mkdir /tmp/z && cp -r extension /tmp/z/subthai-extension
+          (cd /tmp/z && zip -qr "$GITHUB_WORKSPACE/docs/downloads/subthai-extension.zip" subthai-extension)
+      - uses: actions/upload-artifact@v4
+        with: { name: subthai-apk, path: docs/downloads/SubThai.apk }
+      - name: ปล่อยเป็น Release (โหลดจากหน้า Releases ได้เหมือน MangaThai)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: SubThai build ${{ github.run_number }}
+          body: "โหลด SubThai.apk ลงมือถือแล้วกดติดตั้ง · ส่วนขยาย Chrome/Edge โหลด subthai-extension.zip"
+          files: |
+            docs/downloads/SubThai.apk
+            docs/downloads/subthai-extension.zip
+          make_latest: true
+      - name: บันทึกไฟล์ดาวน์โหลดกลับเข้า repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f docs/downloads/SubThai.apk docs/downloads/subthai-extension.zip
+          git diff --cached --quiet || (git commit -m "build: อัปเดต APK และไฟล์ส่วนขยาย" && git push)
