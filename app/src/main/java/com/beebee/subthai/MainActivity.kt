@@ -200,7 +200,7 @@ class MainActivity : Activity() {
         val co = CheckBox(this).apply { text = "อ่านซับจากภาพ (ใช้โควต้า Gemini/Groq)"; isChecked = sp.getBoolean("ocr", false); setTextColor(Color.WHITE) }
         ca.setOnCheckedChangeListener { _, v -> sp.edit().putBoolean("audio", v).apply() }
         co.setOnCheckedChangeListener { _, v -> sp.edit().putBoolean("ocr", v).apply() }
-        val ly = Button(this).apply { text = "หาเนื้อเพลงที่กำลังเล่น"; setOnClickListener { lyrics() } }
+        val ly = Button(this).apply { text = "หาเนื้อเพลง (พิมพ์ชื่อเพลง)"; setOnClickListener { lyrics() } }
         extras = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(ca); addView(co); addView(ly) }; skin(ly); root.addView(extras)
         fun toggle(key: String, title: String, initial: Boolean) {
             settings.addView(Switch(this).apply { text = title; setTextColor(Color.WHITE); isChecked = sp.getBoolean(key, initial); setOnCheckedChangeListener { _, v -> sp.edit().putBoolean(key, v).apply(); refresh(); adapt(); if (key == "overlay" && v && !Settings.canDrawOverlays(this@MainActivity)) startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:$packageName"))) } })
@@ -237,20 +237,22 @@ class MainActivity : Activity() {
 
     override fun onDestroy() { Bus.onChange = null; super.onDestroy() }
 
+    // หาเนื้อเพลงจากชื่อที่พิมพ์เอง (ไม่อ่านการแจ้งเตือน เพราะ Play Protect บล็อกแอปที่ขอสิทธิ์นั้นตอนลงนอก Play Store)
     private fun lyrics() {
-        val on = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")?.contains(packageName) == true
-        if (!on) { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)); Bus.say("เปิดสิทธิ์ 'การเข้าถึงการแจ้งเตือน' ให้ SubThai แล้วกลับมากดใหม่"); return }
+        val sp = getSharedPreferences("p", MODE_PRIVATE)
+        val box = EditText(this).apply { setText(sp.getString("lastSong", "")); hint = "ศิลปิน - ชื่อเพลง"; setSingleLine(true) }
+        android.app.AlertDialog.Builder(this).setTitle("หาเนื้อเพลงแล้วแปล").setMessage("พิมพ์ชื่อเพลง (ใส่ศิลปินด้วยจะตรงขึ้น เช่น Ariana Grande - thank u, next)").setView(box)
+            .setPositiveButton("หาและแปล") { _, _ -> val q = box.text.toString().trim(); if (q.isNotEmpty()) { sp.edit().putString("lastSong", q).apply(); runLyrics(q) } }
+            .setNegativeButton("ยกเลิก", null).show()
+    }
+
+    private fun runLyrics(query: String) {
         thread {
             try {
-                val ss = getSystemService(MediaSessionManager::class.java).getActiveSessions(ComponentName(this, MediaWatcher::class.java))
-                val md = (ss.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING } ?: ss.firstOrNull())?.metadata
-                val title = md?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: ""
-                val artist = md?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: ""
-                if (title.isEmpty()) { Bus.say("ไม่พบเพลงที่กำลังเล่น"); return@thread }
-                Bus.say("กำลังหาเนื้อเพลง: $title")
-                val ls = Ai.lyrics(title, artist)
-                if (ls == null) { Bus.say("ไม่พบเนื้อเพลงใน LRCLIB"); return@thread }
-                Bus.add("♪ $title", artist)
+                Bus.say("กำลังหาเนื้อเพลง: $query")
+                val ls = Ai.lyrics(query, "")
+                if (ls == null) { Bus.say("ไม่พบเนื้อเพลงใน LRCLIB ลองพิมพ์ใหม่เป็น ศิลปิน - ชื่อเพลง"); return@thread }
+                Bus.add("♪ $query", "")
                 ls.chunked(40).forEachIndexed { i, part ->
                     Bus.say("กำลังแปลเนื้อเพลง ${minOf(i * 40 + 40, ls.size)}/${ls.size}")
                     val th = Ai.lines(this, part)
