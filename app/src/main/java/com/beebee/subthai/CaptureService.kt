@@ -134,7 +134,7 @@ class CaptureService : Service() {
             try { Ai.ask(this, "แปลเฉพาะประโยคสุดท้ายเป็นซับไทย ใช้บริบทก่อนหน้าเพื่อรักษาชื่อและสรรพนาม ไม่ต้องอธิบาย\nบริบท: ${contextLines.joinToString(" | ")}\nประโยค: $txt") } catch (_: Exception) { translate(txt) }
         } else translate(txt)
         if (!running) return
-        if (prefs.getBoolean("cache", true) && !useContext && !translated.startsWith("(แปลไม่ได้)")) cache[txt] = translated
+        if (prefs.getBoolean("cache", true) && !useContext && !translated.startsWith("(แปลไม่ได้")) cache[txt] = translated
         if (useContext) { contextLines.addLast("$txt => $translated"); while (contextLines.size > 4) contextLines.removeFirst() } else contextLines.clear()
         Bus.add(translated, txt)
     }
@@ -205,6 +205,10 @@ class CaptureService : Service() {
 
     private fun translate(t: String): String {
         val p = "แปลข้อความต่อไปนี้เป็นภาษาไทยแบบซับไตเติ้ลหนัง เป็นธรรมชาติ ตอบเฉพาะคำแปล ไม่ต้องอธิบาย:" + Ai.promptExtras() + "\n$t"
-        return try { Ai.ask(this,p) } catch(e: Exception) { "(แปลไม่ได้) $t" }
+        return try { Ai.ask(this,p) } catch(e: Exception) {
+            val why = (e.message ?: "ไม่ทราบสาเหตุ").take(90)
+            Bus.say("แปลไม่ได้: $why")
+            "(แปลไม่ได้: $why) $t"
+        }
     }
 }

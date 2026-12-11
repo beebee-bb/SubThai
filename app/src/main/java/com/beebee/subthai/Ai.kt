@@ -128,6 +128,7 @@ object Ai {
 
     // ลำดับ: Typhoon -> Gemini -> Groq -> OpenRouter -> DeepSeek (ฟรีก่อน เสียเงินท้ายสุด); ข้ามตัวที่พังหรือคำตอบใช้ไม่ได้
     fun ask(c: Context, p: String, ok: (String) -> Boolean = { true }): String {
+        val errs = mutableListOf<String>()
         for (k in candidates(*order("chat"))) try {
             val pk = parse(k)
             val s = when(pk.provider) {
@@ -138,9 +139,13 @@ object Ai {
                 else -> chat(OR, pk.secret, "meta-llama/llama-3.3-70b-instruct:free", p)
             }
             if(ok(s)) return s
-            throw IOException("AI response invalid")
-        } catch(e: Exception) { if(!retryable(e)) throw e; Bus.say("คีย์ " + label(provider(k)) + " ใช้ไม่ได้ สลับตัวถัดไป") }
-        throw IOException("ไม่มี AI ที่ใช้ได้ ตรวจคีย์")
+            throw IOException("คำตอบใช้ไม่ได้")
+        } catch(e: Exception) {
+            // ทุกข้อผิดพลาดของค่ายหนึ่ง (คีย์ผิด/โมเดลไม่รู้จัก/โควต้า/ตอบแปลก) ให้ลองค่ายถัดไป และจดสาเหตุไว้บอกผู้ใช้
+            val why = label(provider(k)) + ": " + (e.message ?: e.javaClass.simpleName)
+            errs.add(why); Bus.say("ค่ายแปลใช้ไม่ได้ ($why) สลับตัวถัดไป")
+        }
+        throw IOException(if (errs.isEmpty()) "ไม่มีคีย์สำหรับแปล ใส่คีย์ Gemini / Groq / Typhoon อย่างน้อย 1 ตัว" else errs.joinToString(" · "))
     }
 
     fun lines(c: Context, src: List<String>): List<String> {
