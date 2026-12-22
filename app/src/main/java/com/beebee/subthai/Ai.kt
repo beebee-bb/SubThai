@@ -126,6 +126,28 @@ object Ai {
         return chatBody(url, k, body)
     }
 
+    // Groq ปิด llama-3.3-70b-versatile ของบัญชีฟรี/Developer ไปแล้ว (16 ส.ค. 2026) -> ใช้ gpt-oss ก่อน ตัวเก่าไว้ท้ายสุดเผื่อบัญชี Enterprise
+    private val GROQ_MODELS = arrayOf("openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile")
+    private fun groqChat(k: String, p: String): String {
+        var last: Exception? = null
+        for (m in GROQ_MODELS) try {
+            val body = JSONObject().put("model", m).put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", p)))
+            if (m.startsWith("openai/gpt-oss")) body.put("reasoning_effort", "low") // ไม่ต้องคิดยาว ตอบไวและประหยัดโควต้า
+            return chatBody(GROQ, k, body)
+        } catch (e: Exception) { last = e }
+        throw last ?: IOException("Groq ไม่ตอบ")
+    }
+
+    // ตัวแปลสำรองที่ไม่ต้องใช้คีย์ (Google Translate แบบสาธารณะ) ใช้เมื่อทุกค่าย AI แปลไม่ได้ ให้ยังเห็นไทยเสมอ
+    fun free(t: String): String {
+        val j = JSONArray(http("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=th&dt=t&q=" + URLEncoder.encode(t, "UTF-8"), emptyMap(), null))
+        val segs = j.getJSONArray(0); val sb = StringBuilder()
+        for (i in 0 until segs.length()) sb.append(segs.getJSONArray(i).optString(0, ""))
+        val r = sb.toString().trim()
+        if (r.isEmpty()) throw IOException("ตัวแปลสำรองตอบว่าง")
+        return r
+    }
+
     // ลำดับ: Typhoon -> Gemini -> Groq -> OpenRouter -> DeepSeek (ฟรีก่อน เสียเงินท้ายสุด); ข้ามตัวที่พังหรือคำตอบใช้ไม่ได้
     fun ask(c: Context, p: String, ok: (String) -> Boolean = { true }): String {
         val errs = mutableListOf<String>()
@@ -133,7 +155,7 @@ object Ai {
             val pk = parse(k)
             val s = when(pk.provider) {
                 "gem" -> gem(pk.secret, JSONObject().put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", p))))))
-                "groq" -> chat(GROQ, pk.secret, "llama-3.3-70b-versatile", p)
+                "groq" -> groqChat(pk.secret, p)
                 "typhoon" -> chat(TYPHOON, pk.secret, "typhoon-v2.5-30b-a3b-instruct", p)
                 "deepseek" -> chat(DEEPSEEK, pk.secret, "deepseek-flash", p, noThink = true)
                 else -> chat(OR, pk.secret, "meta-llama/llama-3.3-70b-instruct:free", p)
@@ -151,9 +173,14 @@ object Ai {
     fun lines(c: Context, src: List<String>): List<String> {
         val p = "แปลเนื้อเพลงต่อไปนี้เป็นภาษาไทยให้เป็นธรรมชาติ ได้ใจความ ตอบเป็น JSON array ของสตริงเท่านั้น จำนวน ${src.size} รายการเท่ากับต้นฉบับ\n" + JSONArray(src)
         var out: JSONArray? = null
-        ask(c, p) {
-            try { val a = JSONArray(it.substring(it.indexOf('['), it.lastIndexOf(']') + 1)); if (a.length() == src.size) { out = a; true } else false }
-            catch (e: Exception) { false }
+        try {
+            ask(c, p) {
+                try { val a = JSONArray(it.substring(it.indexOf('['), it.lastIndexOf(']') + 1)); if (a.length() == src.size) { out = a; true } else false }
+                catch (e: Exception) { false }
+            }
+        } catch (e: Exception) {
+            Bus.say("AI แปลเพลงไม่ได้ (${(e.message ?: "").take(60)}) ใช้ตัวแปลสำรอง")
+            return src.map { l -> if (l.isBlank()) l else try { free(l) } catch (_: Exception) { l } }
         }
         return List(src.size) { out!!.getString(it) }
     }

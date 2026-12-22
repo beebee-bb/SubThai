@@ -207,8 +207,14 @@ class CaptureService : Service() {
         val p = "แปลข้อความต่อไปนี้เป็นภาษาไทยแบบซับไตเติ้ลหนัง เป็นธรรมชาติ ตอบเฉพาะคำแปล ไม่ต้องอธิบาย:" + Ai.promptExtras() + "\n$t"
         return try { Ai.ask(this,p) } catch(e: Exception) {
             val why = (e.message ?: "ไม่ทราบสาเหตุ").take(90)
-            Bus.say("แปลไม่ได้: $why")
-            "(แปลไม่ได้: $why) $t"
+            try {
+                val r = Ai.free(t) // สำรอง: ไม่ใช้คีย์ ให้เห็นไทยไว้ก่อน
+                Bus.say("AI แปลไม่ได้ ($why) ใช้ตัวแปลสำรองแทน")
+                r
+            } catch (e2: Exception) {
+                Bus.say("แปลไม่ได้: $why")
+                "(แปลไม่ได้: $why) $t"
+            }
         }
     }
 }
